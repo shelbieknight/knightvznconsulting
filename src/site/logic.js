@@ -20,7 +20,7 @@ export class Main extends DCLogic {
     ];
     const c = list[this.state.i];
     return {
-      people: list.map((p, i) => { const on = i === this.state.i; return { name: p[0], on: on, bg: on ? '#000000' : '#ffffff', fg: on ? '#ffffff' : '#111111', pick: () => this.setState({ i: i }) }; }),
+      people: list.map((p, i) => { const on = i === this.state.i; return { name: p[0], on: on, bg: on ? '#dda126' : 'transparent', fg: on ? '#111111' : '#f5f3ee', pick: () => this.setState({ i: i }) }; }),
       head: c[1], body: c[2]
     };
   }
