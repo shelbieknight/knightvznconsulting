@@ -1,25 +1,35 @@
 import "./site.css";
-import { getChoice, initAnalytics, saveChoice, trackEvent } from "../lib/analytics";
+import { analyticsOn, initAnalytics, saveChoice, trackEvent } from "../lib/analytics";
 import { LostLeads, Main, MiniAudit } from "./logic";
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-// ---- Cookie notice
-const showCookieNotice = () => {
-  if (document.querySelector(".cookie")) return;
-  const box = document.createElement("section");
-  box.className = "cookie";
-  box.setAttribute("aria-label", "Cookie notice");
-  box.innerHTML =
-    '<p>This site uses Google Analytics and Microsoft Clarity cookies to see how people use it. <a href="/privacy">Privacy details</a></p><div><button type="button">Decline</button><button type="button">Accept</button></div>';
-  const [decline, accept] = all("button", box);
-  decline.addEventListener("click", () => { saveChoice("denied"); box.remove(); });
-  accept.addEventListener("click", () => { saveChoice("granted"); box.remove(); });
-  document.body.appendChild(box);
-};
+// ---- Analytics, with an opt-out button at the bottom of every page
 initAnalytics();
-if (getChoice() === null) showCookieNotice();
-all("[data-cookies]").forEach((button) => button.addEventListener("click", showCookieNotice));
+const labelAnalytics = () => all("[data-analytics]").forEach((button) => {
+  button.textContent = analyticsOn() ? "Opt out of analytics" : "Analytics is off. Turn it on";
+});
+labelAnalytics();
+all("[data-analytics]").forEach((button) => button.addEventListener("click", () => {
+  saveChoice(analyticsOn() ? "denied" : "granted");
+  labelAnalytics();
+}));
+
+// ---- Phone button bar: only when no other main button is on screen
+const bar = document.querySelector(".stick");
+if (bar && "IntersectionObserver" in window) {
+  const seen = new Set();
+  let started = false;
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) seen.add(entry.target);
+      else seen.delete(entry.target);
+    });
+    started = window.scrollY > 200;
+    bar.classList.toggle("on", started && seen.size === 0);
+  });
+  all("main .kb, footer").forEach((node) => watch.observe(node));
+}
 
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
