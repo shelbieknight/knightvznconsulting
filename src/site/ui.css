@@ -1,22 +1,25 @@
-/* Buttons: one glowing gold button per spot. Everything else stays quiet. */
-.kb{display:inline-block;box-sizing:border-box;border:0;border-radius:12px;padding:18px 30px;font-weight:700;font-size:19px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(105deg,#ffe19a 0%,#e9b13c 42%,#c9820f 100%);box-shadow:0 0 0 1px rgba(255,225,154,.45),0 8px 30px rgba(221,161,38,.36);transition:transform .18s,filter .18s}
-.kb,.kb:hover{color:#111111}
+/* Buttons: one glowing button per spot. Everything else stays quiet.
+   One size everywhere: 300 x 60 on computers and tablets, full width on phones. */
+.kb,.kb2:not(.big){display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:300px;max-width:100%;min-height:60px;padding:10px 20px!important;font-size:18px;line-height:1.2;text-align:center}
+.kb{border:0;border-radius:12px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(105deg,#7c3aed 0%,#4f55e6 52%,#0a74cc 100%);box-shadow:0 0 0 1px rgba(167,139,250,.5),0 8px 34px rgba(96,84,240,.5);transition:transform .18s,filter .18s}
+.kb,.kb:hover{color:#ffffff}
 .kb:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .kb2{box-sizing:border-box;border-radius:12px}
-.kb2:hover{border-color:#dda126!important}
+.kb2:hover{border-color:#a897ff!important}
 .kact{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
-.klink{display:inline-block;padding:10px 0;font-weight:600;color:#f5f3ee;text-decoration:underline;text-decoration-color:#8c877d;text-decoration-thickness:1px;text-underline-offset:6px}
-.knote{margin:0;flex-basis:100%;color:#c9c5bc}
+.klink{display:inline-block;padding:10px 0;font-weight:600;color:#f1f4f9;text-decoration:underline;text-decoration-color:#7a8496;text-decoration-thickness:1px;text-underline-offset:6px}
+.knote{margin:0;flex-basis:100%;color:#c3cad8}
 /* Photo: cut out, with a warm light that fades into the page */
 .hero{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.02fr 1fr;gap:0 40px;align-items:center}
 .hero.flip{grid-template-columns:1fr 1.02fr}
 .htx{padding:72px 0;position:relative;z-index:1}
 .hfig{margin:0;padding-top:40px;position:relative;align-self:end}
-.hfig:before{content:"";position:absolute;inset:0 -4% 6%;background:radial-gradient(closest-side,#8f826b 0,#6b614f 32%,#3a352c 62%,#1f1d1a 84%,rgba(18,18,18,0) 100%)}
+.hfig:before{content:"";position:absolute;inset:0 -4% 6%;background:radial-gradient(closest-side,rgba(124,92,246,.72) 0,rgba(84,88,226,.46) 38%,rgba(38,96,190,.2) 70%,rgba(8,11,18,0) 100%)}
 .hfig img{display:block;width:100%;height:auto;position:relative;-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}
-.hcap{position:relative;margin:-14px 0 0;padding:0 0 40px;font-weight:600;text-align:center;color:#dda126}
+.hcap{position:relative;margin:-14px 0 0;padding:0 0 40px;font-weight:600;text-align:center;color:#a897ff}
 @media (max-width:1000px){.hero{gap:0 20px}.htx{padding:56px 0}}
 @media (max-width:640px){
+.kb,.kb2:not(.big){width:100%}
 .hero,.hero.flip{grid-template-columns:1fr}
 .htx{padding:48px 0 12px}
 .hfig{max-width:440px;width:100%;margin:0 auto}
@@ -25,6 +28,31 @@
 .hcap{margin-top:0}
 .kact{gap:14px;margin-top:26px;flex-direction:column;align-items:stretch}
 .klink{text-align:center;order:3}
+main>section>div{padding-top:60px!important;padding-bottom:60px!important}
+.st2{grid-template-columns:1fr 1fr!important;gap:26px 20px!important}
+.st2 dt{font-size:16px;line-height:1.4}
+.quiz>div{padding-top:26px!important;gap:20px!important}
+.quiz>div>div{min-height:0!important}
+.quiz>div>div+div{padding:20px 22px 24px!important}
+.quiz h1{font-size:34px!important}
+.quiz h1+p{margin-top:14px!important;font-size:18px!important}
+.quiz [aria-live] h2{font-size:22px!important;min-height:104px!important;margin-bottom:14px!important}
+.quiz [aria-hidden]{margin-bottom:16px!important}
 .knote{text-align:center;flex-basis:auto;order:2;font-size:16px}
 }
+/* Homepage picker: on small screens the answer opens under the choice you tap */
+.ans,.qn{display:none}
+@media (max-width:920px){
+.anscard{display:none}
+[aria-pressed="true"]+.ans{display:block;padding:24px 20px 30px;border-bottom:1px solid #2c364a;background:#0f1420}
+.ans h3{margin:0;font-stretch:112%;font-size:26px;line-height:1.12;letter-spacing:-.02em}
+.ans p{margin:12px 0 0;color:#c3cad8}
+.ans .kact{margin-top:22px}
+}
+@media (max-width:700px){.qn{display:block;margin:0;padding-left:20px;color:#c3cad8}}
 @media (prefers-reduced-motion:reduce){.kb{transition:none}.kb:hover{transform:none}}
+
+/* Futuristic: gradient words, soft light behind the top of each page, rounded glowing cards */
+.gtx{color:transparent;background:linear-gradient(100deg,#b79bff 0%,#8ea2ff 45%,#45c1ff 100%);-webkit-background-clip:text;background-clip:text}
+.fx{position:relative;background:radial-gradient(60% 70% at 88% 30%,rgba(37,99,235,.30),rgba(8,11,18,0) 70%),radial-gradient(50% 70% at 8% 90%,rgba(124,58,237,.26),rgba(8,11,18,0) 70%),#080b12}
+@media (forced-colors:active){.gtx{color:CanvasText;background:none}}
