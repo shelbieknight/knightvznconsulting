@@ -1,0 +1,30 @@
+/* Buttons: one glowing gold button per spot. Everything else stays quiet. */
+.kb{display:inline-block;box-sizing:border-box;border:0;border-radius:12px;padding:18px 30px;font-weight:700;font-size:19px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(105deg,#ffe19a 0%,#e9b13c 42%,#c9820f 100%);box-shadow:0 0 0 1px rgba(255,225,154,.45),0 8px 30px rgba(221,161,38,.36);transition:transform .18s,filter .18s}
+.kb,.kb:hover{color:#111111}
+.kb:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.kb2{box-sizing:border-box;border-radius:12px}
+.kb2:hover{border-color:#dda126!important}
+.kact{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.klink{display:inline-block;padding:10px 0;font-weight:600;color:#f5f3ee;text-decoration:underline;text-decoration-color:#8c877d;text-decoration-thickness:1px;text-underline-offset:6px}
+.knote{margin:0;flex-basis:100%;color:#c9c5bc}
+/* Photo: cut out, with a warm light that fades into the page */
+.hero{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.02fr 1fr;gap:0 40px;align-items:center}
+.hero.flip{grid-template-columns:1fr 1.02fr}
+.htx{padding:72px 0;position:relative;z-index:1}
+.hfig{margin:0;padding-top:40px;position:relative;align-self:end}
+.hfig:before{content:"";position:absolute;inset:0 -4% 6%;background:radial-gradient(closest-side,#8f826b 0,#6b614f 32%,#3a352c 62%,#1f1d1a 84%,rgba(18,18,18,0) 100%)}
+.hfig img{display:block;width:100%;height:auto;position:relative;-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}
+.hcap{position:relative;margin:-14px 0 0;padding:0 0 40px;font-weight:600;text-align:center;color:#dda126}
+@media (max-width:1000px){.hero{gap:0 20px}.htx{padding:56px 0}}
+@media (max-width:640px){
+.hero,.hero.flip{grid-template-columns:1fr}
+.htx{padding:48px 0 12px}
+.hfig{max-width:440px;width:100%;margin:0 auto}
+.hero.flip .hfig{padding-top:20px;max-width:360px}
+.hero.flip .htx{padding:12px 0 56px}
+.hcap{margin-top:0}
+.kact{gap:14px;margin-top:26px;flex-direction:column;align-items:stretch}
+.klink{text-align:center;order:3}
+.knote{text-align:center;flex-basis:auto;order:2;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.kb{transition:none}.kb:hover{transform:none}}
