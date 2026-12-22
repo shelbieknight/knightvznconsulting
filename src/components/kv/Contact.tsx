@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import AnimatedSection from "./AnimatedSection";
 import { motion } from "framer-motion";
 
@@ -6,6 +6,16 @@ const BOOKING_URL = "https://calendly.com/shelbieknight";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
+
+  // No form service is connected yet, so open the visitor's own email app with the message filled in.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`Website message from ${data.get("name")}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}`);
+    window.location.href = `mailto:shelbie@knightvzn.ai?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
 
   return (
     <section id="contact" className="section-pad bg-background relative overflow-hidden">
@@ -78,41 +88,42 @@ const Contact = () => {
               <p className="font-display text-[13px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-6">
                 Prefer to send a message?
               </p>
-              <div className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">First Name</label>
-                  <input type="text" placeholder="Alex" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
+                  <label htmlFor="contact-name" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">First Name</label>
+                  <input id="contact-name" name="name" type="text" autoComplete="given-name" required placeholder="Alex" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">Email</label>
-                  <input type="email" placeholder="alex@yourcompany.com" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
+                  <label htmlFor="contact-email" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">Email</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="alex@yourcompany.com" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">What's going on?</label>
+                  <label htmlFor="contact-message" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">What's going on?</label>
                   <textarea
+                    id="contact-message"
+                    name="message"
+                    required
                     placeholder="What manual work is eating your time? Which tools don't talk to each other?"
                     className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors resize-y min-h-[110px]"
                   />
                 </div>
                 <button
-                  onClick={() => setSubmitted(true)}
-                  disabled={submitted}
+                  type="submit"
                   className={`self-start inline-flex items-center gap-3 font-display font-bold text-[12px] tracking-[0.14em] uppercase px-12 py-[18px] border-none cursor-pointer transition-all duration-300 ${
-                    submitted
-                      ? "bg-[#16a34a] text-accent-foreground pointer-events-none"
-                      : "bg-foreground text-background hover:bg-pop hover:text-accent-foreground hover:-translate-y-0.5"
+                    "bg-foreground text-background hover:bg-pop hover:text-accent-foreground hover:-translate-y-0.5"
                   }`}
                 >
-                  {submitted ? "✓ Message sent. Shelbie will be in touch!" : (
-                    <>
-                      Send Message
-                      <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
-                        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </>
-                  )}
+                  Send Message
+                  <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </button>
-              </div>
+                <p role="status" className="text-[14px] text-muted-foreground">
+                  {submitted
+                    ? "Your email app should open with your message ready. Press send there to finish. If nothing opened, email shelbie@knightvzn.ai."
+                    : "This opens your email app with your message ready to send."}
+                </p>
+              </form>
 
               {/* Contact details */}
               <div className="flex flex-col gap-4 mt-9">
