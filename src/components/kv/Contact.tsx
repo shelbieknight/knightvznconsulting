@@ -1,11 +1,40 @@
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import AnimatedSection from "./AnimatedSection";
 import { motion } from "framer-motion";
+import { trackEvent } from "@/lib/analytics";
 
 const BOOKING_URL = "https://calendly.com/shelbieknight";
+// Web3Forms access keys are public by design: they only allow sending to the form owner's inbox.
+const WEB3FORMS_KEY = "0861ce63-d0e0-40fc-adf5-8d8fb5523800";
 
 const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const submitted = status === "sent";
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending" || submitted) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    data.append("access_key", WEB3FORMS_KEY);
+    data.append("subject", "New message from knightvzn.ai");
+    data.append("from_name", "knightvzn.ai");
+    setStatus("sending");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error("Form was not accepted");
+      form.reset();
+      setStatus("sent");
+      trackEvent("generate_lead", { form_name: "contact" });
+    } catch {
+      setStatus("error");
+    }
+  };
 
   return (
     <section id="contact" className="section-pad bg-background relative overflow-hidden">
@@ -78,25 +107,29 @@ const Contact = () => {
               <p className="font-display text-[13px] font-bold tracking-[0.12em] uppercase text-muted-foreground mb-6">
                 Prefer to send a message?
               </p>
-              <div className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5" data-clarity-mask="true">
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">First Name</label>
-                  <input type="text" placeholder="Alex" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
+                  <label htmlFor="contact-name" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">First Name</label>
+                  <input id="contact-name" name="name" type="text" required autoComplete="given-name" placeholder="Alex" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">Email</label>
-                  <input type="email" placeholder="alex@yourcompany.com" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
+                  <label htmlFor="contact-email" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">Email</label>
+                  <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="alex@yourcompany.com" className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">What's going on?</label>
+                  <label htmlFor="contact-message" className="text-[11px] tracking-[0.18em] uppercase text-pop font-bold">What's going on?</label>
                   <textarea
+                    id="contact-message"
+                    name="message"
+                    required
                     placeholder="What manual work is eating your time? Which tools don't talk to each other?"
                     className="bg-background border-2 border-border text-foreground p-3.5 font-sans text-[15px] outline-none focus:border-pop transition-colors resize-y min-h-[110px]"
                   />
                 </div>
                 <button
-                  onClick={() => setSubmitted(true)}
-                  disabled={submitted}
+                  type="submit"
+                  disabled={submitted || status === "sending"}
                   className={`self-start inline-flex items-center gap-3 font-display font-bold text-[12px] tracking-[0.14em] uppercase px-12 py-[18px] border-none cursor-pointer transition-all duration-300 ${
                     submitted
                       ? "bg-[#16a34a] text-accent-foreground pointer-events-none"
@@ -105,14 +138,23 @@ const Contact = () => {
                 >
                   {submitted ? "✓ Message sent. Shelbie will be in touch!" : (
                     <>
-                      Send Message
+                      {status === "sending" ? "Sending..." : "Send Message"}
                       <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
                         <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </>
                   )}
                 </button>
-              </div>
+                <div role="status" aria-live="polite">
+                  {status === "error" && (
+                    <p className="text-[14px] text-foreground">
+                      That didn't send. Please email{" "}
+                      <a href="mailto:shelbie@knightvzn.ai" className="text-pop underline">shelbie@knightvzn.ai</a> instead.
+                    </p>
+                  )}
+                  {submitted && <span className="sr-only">Message sent. Shelbie will be in touch.</span>}
+                </div>
+              </form>
 
               {/* Contact details */}
               <div className="flex flex-col gap-4 mt-9">

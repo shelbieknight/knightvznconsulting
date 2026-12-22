@@ -1,4 +1,5 @@
 import kvLogo from "@/assets/kv-logo.png";
+import { OPEN_COOKIE_NOTICE } from "./CookieNotice";
 
 const Footer = () => (
   <footer className="bg-surface-dark px-5 md:px-12 lg:px-20 py-12 lg:py-14 border-t border-primary-foreground/[0.06]">
@@ -11,7 +12,12 @@ const Footer = () => (
       </a>
       <p className="text-[12px] text-primary-foreground/40 lg:text-center font-medium">
         © 2025 KnightVzn. All rights reserved.<br />
-        Remote-first, Global
+        Remote-first, Global<br />
+        <a href="/privacy" className="text-primary-foreground/60 underline hover:text-pop">Privacy</a>
+        {" | "}
+        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_NOTICE))} className="text-primary-foreground/60 underline hover:text-pop">
+          Cookie choices
+        </button>
       </p>
       <nav className="flex gap-8 justify-center lg:justify-end">
         {["About", "Services", "Work", "Contact"].map((link) => (
