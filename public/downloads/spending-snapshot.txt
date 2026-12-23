@@ -41,7 +41,7 @@ For money in, use the deposits on the statements. If they didn't share any, use 
 - **Card interest and fees are spending.** Put them under Debt payments.
 - **Moving money between their own accounts isn't spending.** Show savings on its own line: money moved in, minus money moved back out. Money from savings, a new loan or a cash advance isn't income.
 - **Loan payments count as spending** here, because the money left the home. Mortgage and rent go under Home. Car loans go under Car and travel to work. Other loans go under Debt payments.
-- **Refunds** come off the category they belong to. They aren't income.
+- **Refunds and cash-back credits** come off the group they belong to. If a credit has no group, take it off Shopping. They aren't income.
 - **Money from friends or family,** such as Venmo or Zelle: ask what it was for. If they were paying this person back, take it off that group.
 - **Cash withdrawals** go under "Cash" unless they tell you what the cash was for.
 - **Possible doubles:** if two charges have the same day, store and amount, list them and ask. Don't remove them yourself.
@@ -67,8 +67,8 @@ Left over = money in − money spent − moved to savings. If more came out of s
 **Card debt,** one line for all the cards and the whole time together, not month by month:
 
 - New charges = purchases, interest, fees, cash advances and balances moved in from another card, minus refunds and credits.
-- Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details.
-- If payments were higher, write "Card debt went down by about $300." That money came out of what was left over, so also show what's left after it.
+- Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details or missing days, and say so.
+- If payments were higher, write "Card debt went down by about $300." That money came out of what was left over, so also show what's left over for all the months together after taking it out.
 - If new charges were higher, write "Card debt went up by about $300. That part of the spending hasn't been paid yet."
 - Don't add this to spending or to any group. Many people pay last month's bill, so a small change is normal.
 
