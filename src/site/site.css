@@ -28,7 +28,7 @@ h1:focus, h2:focus, [tabindex="-1"]:focus { outline: none; }
 button[disabled] { opacity: .7; cursor: default; }
 .prose { max-width: 720px; }
 .prose p, .prose li { color: #c3cad8; margin: 18px 0 0; }
-.prose h2 { font-stretch: 112%; font-size: 28px; line-height: 1.15; margin: 44px 0 0; }
+.prose h2 { font-stretch: 75%; font-size: 32px; line-height: 1.15; margin: 44px 0 0; }
 .msg { margin-top: 18px; border-radius:0; background: #141b2b; padding: 24px; }
 .msg p { margin: 0; color: #f1f4f9; }
 .msg pre { font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 18px 0 22px; }
