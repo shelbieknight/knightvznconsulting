@@ -4,7 +4,7 @@ import { LostLeads, Main, MiniAudit } from "./logic";
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-// ---- Analytics, with an opt-out button at the bottom of every page
+// ---- Analytics, with an opt-out button on the Privacy page
 initAnalytics();
 const labelAnalytics = () => all("[data-analytics]").forEach((button) => {
   button.textContent = analyticsOn() ? "Opt out of analytics" : "Analytics is off. Turn it on";

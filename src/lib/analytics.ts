@@ -1,6 +1,6 @@
 // Google Analytics 4. There is no cookie banner.
 // Europe and browsers sending Global Privacy Control: nothing loads unless the visitor turns it on.
-// Everywhere else: loads by default, with an opt-out button at the bottom of every page.
+// Everywhere else: loads by default, with an opt-out button on the Privacy page.
 // Microsoft Clarity was removed on Dec 22, 2026.
 
 const GA_ID = "G-P5KJYS00PY";
