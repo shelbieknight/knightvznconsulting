@@ -29,15 +29,17 @@ Then ask:
 
 ## Step 2: Read the spending
 
-**If they typed totals,** use those. Ask if any total is a credit card payment, a loan payment or money moved between their own accounts. Also ask which totals were paid with a card. Those are the card's purchases, so don't count that card's payment too. Then follow the rules below.
+**If they typed totals,** use those. Ask if any total is a credit card payment, a loan payment or money moved between their own accounts. Also ask which totals were paid with a card. Those are the card's purchases, so don't count that card's payment too. Ask what else was on the card, so nothing gets left out. Then follow the rules below.
 
 **If they shared statements,** read every line. If you can run code, use it. Sort each charge by the day it was made. Card statements often don't start on the 1st, so if part of a month is missing, say which days.
 
-For money in, use the deposits on the statements. If they didn't share any, use the number they gave you.
+If a whole month is missing for one of their cards or accounts, ask for that month's statement or total. If they can't get it, leave that month out of the snapshot and say so.
+
+For money in, use the deposits on the statements. If they didn't share any, use the number they gave you. If the two don't match, ask why.
 
 **Rules for both:**
 
-- **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. If they pay a card but didn't share that card's statement, ask for its total or purchases. If they can't get it, count the payment under "Card spending, details missing" and say so.
+- **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. If they pay a card but didn't share that card's statement, ask for its total or purchases. If they can't get anything for that card, count the payment under "Card spending, details missing" and say so.
 - **Card interest and fees are spending.** Put them under Debt payments.
 - **Moving money between their own accounts isn't spending.** Show savings on its own line: money moved in, minus money moved back out. Money from savings, a new loan or a cash advance isn't income.
 - **Loan payments count as spending** here, because the money left the home. Mortgage and rent go under Home. Car loans go under Car and travel to work. Other loans go under Debt payments.
