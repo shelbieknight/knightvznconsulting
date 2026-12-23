@@ -35,10 +35,10 @@ Then ask:
 
 **Check for gaps first.** Card statements often don't start on the 1st, so one month can need two statements. List each account and card with the days you have. Ask for anything missing, such as the next statement or the card's recent activity. If they can't get it:
 
-- **Bank account:** ask them to type in that account's totals. If they can't, leave that month out. If that leaves no months, show only where the money went on what they shared. Skip money in, left over and card debt, and say why.
+- **Bank account:** ask them to type in that account's totals. If they can't, leave that month out. If that leaves no months, show only where the money went on what they shared, using the dates on the statement. Skip money in, left over and card debt, and say why.
 - **Card:** for that month, count what they paid to the card instead of its purchases. Put it under "Card spending, details missing." Leave that card out of the card debt line.
 
-Say what was missing at the top of the snapshot. If any card details are missing, never say a group is under budget, because some of its spending may be hidden. Write "can't tell yet" instead.
+Say what was missing at the top of the snapshot. If any card or bank account is missing from the months you show, say real spending may be higher or lower. Never say a group is under budget, because some of its spending may be hidden. Write "can't tell yet" instead.
 
 For money in, use the deposits on the statements. If they didn't share any, use the number they gave you. If the two don't match, ask why.
 
@@ -90,7 +90,7 @@ Left over = money in − money spent − moved to savings. If more came out of s
 
 **Charges that repeat:** list subscriptions and other charges that show up more than once, with the price and how often. With only one month, say you may be missing some. Ask which ones they still use.
 
-**Check your math before you share it.** The groups must add up to the money spent. If they shared statements, add up the charges again, without transfers and with refunds taken off. Leave out card payments too, except any you counted under "Card spending, details missing." If it doesn't match, find out why or say how far off it is.
+**Check your math before you share it.** The groups must add up to the money spent. If they shared statements, add up the charges again, without transfers, and with refunds and money friends paid back taken off. Leave out card payments too, except any you counted under "Card spending, details missing." If it doesn't match, find out why or say how far off it is.
 
 ## Step 5: Three things to notice
 
