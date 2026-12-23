@@ -29,7 +29,7 @@ Then ask:
 
 ## Step 2: Read the spending
 
-**If they typed totals,** use those. Ask if any total is a credit card payment, a loan payment or money moved between their own accounts, then follow the rules below.
+**If they typed totals,** use those. Ask if any total is a credit card payment, a loan payment or money moved between their own accounts. Also ask which totals were paid with a card. Those are the card's purchases, so don't count that card's payment too. Then follow the rules below.
 
 **If they shared statements,** read every line. If you can run code, use it. Sort each charge by the day it was made. Card statements often don't start on the 1st, so if part of a month is missing, say which days.
 
@@ -39,7 +39,6 @@ For money in, use the deposits on the statements. If they didn't share any, use 
 
 - **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. If they pay a card but didn't share that card's statement, ask for its total or purchases. If they can't get it, count the payment under "Card spending, details missing" and say so.
 - **Card interest and fees are spending.** Put them under Debt payments.
-- **Old card balances:** do this once, for all the cards and all the months together, never month by month. Many people pay last month's bill, so single months won't match. Add up the new card purchases, interest and fees, minus refunds to the cards. If the card payments add up to more than that, count only the extra under Debt payments as "Old card balance," in the last month. If they add up to less, don't add anything, but tell them their card balances grew by about that much. Leave out any card with missing details.
 - **Moving money between their own accounts isn't spending.** Show savings on its own line: money moved in, minus money moved back out. Money from savings, a new loan or a cash advance isn't income.
 - **Loan payments count as spending** here, because the money left the home. Mortgage and rent go under Home. Car loans go under Car and travel to work. Other loans go under Debt payments.
 - **Refunds** come off the category they belong to. They aren't income.
@@ -65,6 +64,14 @@ Show your groups and any guesses in a short list. Ask them to fix anything that'
 
 Left over = money in − money spent − moved to savings. If more came out of savings than went in, "Moved to savings" is below zero, so write "$300 taken from savings" and add it back in. If the left over number is below zero, say so plainly and kindly.
 
+**Card debt,** one line for all the cards and the whole time together, not month by month:
+
+- New charges = purchases, interest, fees, cash advances and balances moved in from another card, minus refunds and credits.
+- Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details.
+- If payments were higher, write "Card debt went down by about $300." That money came out of what was left over, so also show what's left after it.
+- If new charges were higher, write "Card debt went up by about $300. That part of the spending hasn't been paid yet."
+- Don't add this to spending or to any group. Many people pay last month's bill, so a small change is normal.
+
 **Where it went,** biggest first:
 
 | Group | Budget per month | Spent per month | Difference |
@@ -76,7 +83,7 @@ Left over = money in − money spent − moved to savings. If more came out of s
 
 **Charges that repeat:** list subscriptions and other charges that show up more than once, with the price and how often. With only one month, say you may be missing some. Ask which ones they still use.
 
-**Check your math before you share it.** The groups must add up to the money spent. If they shared statements, the money spent must also match the statements after you leave out transfers, take off refunds and handle card payments the way the rules say. If it doesn't match, find out why or say how far off it is.
+**Check your math before you share it.** The groups must add up to the money spent. If they shared statements, add up the charges again, without transfers and card payments and with refunds taken off. If it doesn't match, find out why or say how far off it is.
 
 ## Step 5: Three things to notice
 
