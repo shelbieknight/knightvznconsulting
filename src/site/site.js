@@ -92,6 +92,45 @@ if (bar && "IntersectionObserver" in window) {
   all("main .kb, footer").forEach((node) => watch.observe(node));
 }
 
+// ---- Gentle motion: sections fade in, results count up, the Friday night story plays once
+// Skipped for anyone who asks for less motion. Nothing already on screen is hidden.
+if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const below = (node) => node.getBoundingClientRect().top > window.innerHeight;
+  const countUp = (node) => {
+    const text = [...node.childNodes].find((child) => child.nodeType === 3 && /\d/.test(child.nodeValue));
+    const final = text.nodeValue;
+    const target = Number(final.match(/\d+/)[0]);
+    const start = performance.now();
+    const step = (now) => {
+      const done = Math.min(1, Math.max(0, (now - start) / 1300));
+      text.nodeValue = done === 1 ? final : final.replace(/\d+/, Math.round(target * (1 - (1 - done) ** 3)));
+      if (done < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const motion = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    motion.unobserve(target);
+    if (target.matches("dd")) countUp(target);
+    else if (target.matches(".db")) [...target.children].forEach((item) => item.classList.add("in"));
+    else target.classList.add("in");
+  }), { rootMargin: "0px 0px -8% 0px" });
+  all("main > section > div, .pc").filter((node) => below(node) && !node.querySelector(".pc")).forEach((node) => {
+    node.classList.add("rv");
+    motion.observe(node);
+  });
+  all("main dl dd").filter(below).forEach((node) => motion.observe(node));
+  all(".db").filter(below).forEach((list) => {
+    [...list.children].forEach((item, i) => {
+      item.classList.add("rv");
+      item.style.setProperty("--w", `${0.3 + i * 0.7}s`);
+    });
+    motion.observe(list);
+  });
+  // Tabbing to a link or jumping to a section never lands on something hidden
+  document.addEventListener("focusin", (event) => event.target.closest(".rv")?.classList.add("in"));
+}
+
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
 const Logic = { Main, MiniAudit, LostLeads }[page];

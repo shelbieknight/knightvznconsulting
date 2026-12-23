@@ -116,6 +116,33 @@ nav[aria-label="Main"]{font-size:16px!important}
 header .big{font-size:16px!important}
 header>div{padding-top:12px!important;padding-bottom:12px!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wr{margin:24px 0 0;font-size:18px;color:#c3cad8}
+.wr a{color:#f1f4f9;font-weight:500;display:inline-block;padding:6px 0}
+/* How we help: the four problems as cards */
+.pc{scroll-margin-top:24px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pc{border-radius:18px;box-shadow:0 0 0 1px rgba(125,108,242,.4),0 18px 50px rgba(40,60,180,.16);background:#080b12;padding:clamp(22px,2.4vw,32px)}
+.pc p{margin:0;color:#c3cad8}.pc .pq{margin:0 0 8px;color:#b3a4ff}
+.pc h2{margin:0 0 8px;font-stretch:108%;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.pc ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #2c364a;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:17px;line-height:1.4}
+.pc li{position:relative;padding-left:18px}
+.pc li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:2px;background:#8b7cf8;transform:rotate(45deg)}
+/* Home: the Friday night lead */
+.dc{border-radius:18px;box-shadow:0 0 0 1px rgba(125,108,242,.45),0 24px 70px rgba(60,70,220,.28);background:#080b12;overflow:hidden}
+.dc .dt{display:flex;justify-content:space-between;gap:16px;margin:0;max-width:none;padding:14px 22px;border-bottom:1px solid #2c364a;font-size:16px;color:#c3cad8}
+.dc .dt strong{color:#f1f4f9;font-weight:600}
+.dc .db{list-style:none;margin:0;padding:20px 22px 24px;display:grid;gap:15px}
+.dc .ds{display:grid;grid-template-columns:30px 1fr;gap:14px}
+.dc .di{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(105deg,#7c3aed 0%,#4f55e6 52%,#0a74cc 100%);color:#fff;font-size:16px;font-weight:700}
+.dc .ds p{margin:0;line-height:1.4}.dc small{display:block;font-size:16px;color:#c3cad8}
+@media (max-width:760px){.pg,.pc ul{grid-template-columns:1fr}}
+/* Gentle motion. site.js adds these only when the visitor allows motion */
+@media screen and (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:var(--w,0s)}
+main .pc,main .c3>div{transition:box-shadow .2s}
+}
+@media (hover:hover){main .pc:hover,main .c3>div:hover{box-shadow:0 0 0 1px rgba(167,151,255,.75),0 20px 60px rgba(70,80,230,.3)!important}}
 
 /* Mini audit */
 .quiz h1+p{font-size:18px!important;margin-top:16px!important;max-width:24em}
