@@ -131,6 +131,13 @@ if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-moti
   document.addEventListener("focusin", (event) => event.target.closest(".rv")?.classList.add("in"));
 }
 
+// ---- "Questions and cost" in the menu opens the cost answer
+const openCost = () => {
+  if (window.location.hash === "#cost") document.getElementById("cost")?.setAttribute("open", "");
+};
+openCost();
+window.addEventListener("hashchange", openCost);
+
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
 const Logic = { Main, MiniAudit, LostLeads }[page];
@@ -242,6 +249,21 @@ document.getElementById("dl-results")?.addEventListener("click", (event) => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
+// ---- AI task finder: the text to copy is fetched once the form is sent
+const loadText = async (box) => {
+  const pre = box.querySelector("[data-load]");
+  if (!pre) return;
+  try {
+    const response = await fetch(pre.dataset.load);
+    if (!response.ok) throw new Error("Text did not load");
+    pre.textContent = await response.text();
+  } catch {
+    pre.hidden = true;
+    box.querySelector("[data-copy]").hidden = true;
+    box.querySelector("[role=status]").textContent = "Download the zip, open PASTE-INTO-ANY-AI, and paste the text into a new chat in your AI tool.";
+  }
+};
+
 // ---- Forms: send to Shelbie's inbox through Web3Forms
 all("form[data-form]").forEach((form) => {
   form.addEventListener("submit", async (event) => {
@@ -283,6 +305,7 @@ all("form[data-form]").forEach((form) => {
       if (page === "MiniAudit") keep(true);
       const before = form.closest('[data-if="notSent"]');
       const after = before.parentElement.querySelector('[data-if="sent"]');
+      await loadText(after);
       before.hidden = true;
       after.hidden = false;
       const heading = after.querySelector("h2, h3");
@@ -306,7 +329,7 @@ all("[data-copy]").forEach((button) => {
     } catch {
       button.textContent = "Select the text above to copy it";
     }
-    setTimeout(() => { button.textContent = "Copy this message"; }, 2500);
+    setTimeout(() => { button.textContent = button.dataset.label || "Copy this message"; }, 2500);
   });
 });
 
