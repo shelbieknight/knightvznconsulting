@@ -31,12 +31,12 @@ export function resultsEmail(name, r, address) {
   const subject = r.overall === "N/A" ? "Your mini audit results" : `Your mini audit score: ${r.overall}`;
   const areas = r.areas.map((a) => [a.name, a.label]);
   const close = r.fix ? "That one step is worth doing this week, even if you never talk to me." : "";
-  const offer = "Want a second set of eyes on it? Bring your score to a free 30-minute call and we'll go over it together.";
+  const offer = ["If you'd like to go over it together, you can ", "book a free 30-minute call", "."];
   const why = "You're getting this because you asked for your mini audit results at knightvzn.ai.";
   const text = [
     `Hi ${name},`, "Thanks for taking the mini audit. Here's what your answers showed.",
     `Your score: ${total}\n${areas.map(([a, b]) => `${a}: ${b}`).join("\n")}`,
-    `${r.leakTitle}\n${r.leakBody}`, r.fix && `Fix this first: ${r.fix}`, close, offer, `Book my call: ${CALL}`,
+    `${r.leakTitle}\n${r.leakBody}`, r.fix && `Fix this first: ${r.fix}`, close, `${offer.join("")}\n${CALL}`,
     "Shelbie Knight\nKnightVzn", `${why}\nKnightVzn, ${address}`,
   ].filter(Boolean).join("\n\n");
   const p = (html, style = "") => `<p style="margin:0 0 18px;${style}">${html}</p>`;
@@ -51,8 +51,7 @@ ${p(`Hi ${esc(name)},`)}${p("Thanks for taking the mini audit. Here's what your 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;font-size:17px">${areas.map(([a, b]) => `<tr><td style="padding:9px 0;border-top:1px solid #dfe2ec">${esc(a)}</td><td align="right" style="padding:9px 0;border-top:1px solid #dfe2ec;font-weight:bold">${esc(b)}</td></tr>`).join("")}</table>
 <h2 style="margin:0 0 8px;font-size:20px;line-height:1.3">${esc(r.leakTitle)}</h2>${p(esc(r.leakBody))}
 ${r.fix ? `<div style="margin:0 0 18px;border-left:4px solid #6d4ff0;padding:4px 0 4px 16px"><strong>Fix this first</strong><br>${esc(r.fix)}</div>${p(close)}` : ""}
-${p(offer)}
-<p style="margin:0 0 26px"><a href="${esc(CALL)}" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:10px">Book my call</a></p>
+${p(`${offer[0]}<a href="${esc(CALL)}" style="color:#4338ca;font-weight:bold">${offer[1]}</a>${offer[2]}`)}
 ${p("Shelbie Knight<br>KnightVzn", "margin-bottom:0;")}
 </td></tr></table>
 <p style="max-width:600px;margin:18px auto 0;font-size:14px;color:#565d70">${why}<br>KnightVzn, ${esc(address)}</p>
