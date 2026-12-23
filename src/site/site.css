@@ -36,7 +36,6 @@ button[disabled] { opacity: .7; cursor: default; }
   html { scroll-padding-bottom: 96px; }
   .stick { display: block; position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; visibility: hidden; transform: translateY(100%); transition: transform .2s, visibility .2s; }
   .stick.on { visibility: visible; transform: none; }
-  .big { display: none !important; }
 }
 @media print {
   html, body, .page, .page * { background: #ffffff !important; color: #111111 !important; }
