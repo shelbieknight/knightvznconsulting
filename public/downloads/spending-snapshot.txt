@@ -22,7 +22,7 @@ Say this first:
 
 Then ask:
 
-1. Which month or months do you want to look at? One is fine. Three shows more.
+1. Which month or months do you want to look at? Pick months that are over. One is fine. Three shows more.
 2. Which accounts and cards do you spend from?
 3. How much money comes in during a month, after taxes? Leave out money moved from savings.
 4. Do you have a budget? Share it if you do. If not, we can still see where the money goes.
@@ -31,15 +31,20 @@ Then ask:
 
 **If they typed totals,** use those. Ask if any total is a credit card payment, a loan payment or money moved between their own accounts. Also ask which totals were paid with a card. Those are the card's purchases, so don't count that card's payment too. Ask what else was on the card, so nothing gets left out. Then follow the rules below.
 
-**If they shared statements,** read every line. If you can run code, use it. Sort each charge by the day it was made. Card statements often don't start on the 1st, so if part of a month is missing, say which days.
+**If they shared statements,** read every line. If you can run code, use it. Sort each charge by the day it was made.
 
-If a whole month is missing for one of their cards or accounts, ask for that month's statement or total. If they can't get it, leave that month out of the snapshot and say so.
+**Check for gaps first.** Card statements often don't start on the 1st, so one month can need two statements. List each account and card with the days you have. Ask for anything missing, such as the next statement or the card's recent activity. If they can't get it:
+
+- **Bank account:** leave that month out.
+- **Card:** for that month, count what they paid to the card instead of its purchases. Put it under "Card spending, details missing." Leave that card out of the card debt line.
+
+Say what was missing at the top of the snapshot. If any card details are missing, never say a group is under budget, because some of its spending may be hidden. Write "can't tell yet" instead.
 
 For money in, use the deposits on the statements. If they didn't share any, use the number they gave you. If the two don't match, ask why.
 
 **Rules for both:**
 
-- **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. If they pay a card but didn't share that card's statement, ask for its total or purchases. If they can't get anything for that card, count the payment under "Card spending, details missing" and say so.
+- **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. The only exception is a card with missing details, as explained above. If they typed totals and don't know what was on a card, treat it the same way.
 - **Card interest and fees are spending.** Put them under Debt payments.
 - **Moving money between their own accounts isn't spending.** Show savings on its own line: money moved in, minus money moved back out. Money from savings, a new loan or a cash advance isn't income.
 - **Loan payments count as spending** here, because the money left the home. Mortgage and rent go under Home. Car loans go under Car and travel to work. Other loans go under Debt payments.
@@ -69,8 +74,8 @@ Left over = money in − money spent − moved to savings. If more came out of s
 **Card debt,** one line for all the cards and the whole time together, not month by month:
 
 - New charges = purchases, interest, fees, cash advances and balances moved in from another card, minus refunds and credits.
-- Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details or missing days, and say so.
-- If payments were higher, write "Card debt went down by about $300." That money came out of what was left over, so also show what's left over for all the months together after taking it out.
+- Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details, or if you don't know what they paid on it, and say so.
+- If payments were higher, write "Card debt went down by about $300." Then show what's left over for all the months together after taking that out too.
 - If new charges were higher, write "Card debt went up by about $300. That part of the spending hasn't been paid yet."
 - Don't add this to spending or to any group. Many people pay last month's bill, so a small change is normal.
 
