@@ -19,15 +19,15 @@ all("[data-analytics]").forEach((button) => button.addEventListener("click", () 
 const bar = document.querySelector(".stick");
 if (bar && "IntersectionObserver" in window) {
   const seen = new Set();
-  let started = false;
+  const show = () => bar.classList.toggle("on", window.scrollY > 200 && seen.size === 0);
   const watch = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) seen.add(entry.target);
       else seen.delete(entry.target);
     });
-    started = window.scrollY > 200;
-    bar.classList.toggle("on", started && seen.size === 0);
+    show();
   });
+  window.addEventListener("scroll", show, { passive: true });
   all("main .kb, footer").forEach((node) => watch.observe(node));
 }
 
@@ -35,6 +35,20 @@ if (bar && "IntersectionObserver" in window) {
 const page = document.querySelector("[data-page]")?.dataset.page;
 const Logic = { Main, MiniAudit, LostLeads }[page];
 let logic = null;
+let lastAnswer = -1000;
+
+// Remember mini audit answers in this browser tab, so a refresh or the Back button doesn't lose them
+const KEEP = "mini-audit";
+const keep = (sent) => {
+  try { sessionStorage.setItem(KEEP, JSON.stringify({ a: logic.state.a, sent })); } catch { /* storage is off */ }
+};
+const kept = () => {
+  try { return JSON.parse(sessionStorage.getItem(KEEP)) || {}; } catch { return {}; }
+};
+const showSent = (sent) => {
+  all('[data-if="sent"]').forEach((el) => { el.hidden = !sent; });
+  all('[data-if="notSent"]').forEach((el) => { el.hidden = sent; });
+};
 
 if (Logic) {
   logic = new Logic();
@@ -53,24 +67,43 @@ if (Logic) {
     all('[data-act="people"]').forEach((node) => node.setAttribute("aria-pressed", String(values.people[node.dataset.i].on)));
   };
   logic.onChange = draw;
+  if (page === "MiniAudit") {
+    const { a, sent } = kept();
+    if (Array.isArray(a) && a.length <= 12 && a.every((x) => [0, 1, 2, 3].includes(x))) {
+      logic.setState({ a });
+      if (sent && a.length === 12) showSent(true);
+    }
+  }
 
   document.addEventListener("click", (event) => {
     const node = event.target.closest("[data-act]");
     if (!node) return;
+    if (node.dataset.act === "options") {
+      // Ignore a fast second tap or a held key, so nobody skips a question by accident
+      const wait = event.timeStamp - lastAnswer < 350;
+      lastAnswer = event.timeStamp;
+      if (wait) return;
+    }
     const action = logic.renderVals()[node.dataset.act];
     const before = page === "MiniAudit" ? logic.state.a.length : 0;
     if (Array.isArray(action)) action[Number(node.dataset.i)].pick();
     else action();
     if (node.dataset.act === "restart") {
-      all('[data-if="sent"]').forEach((el) => { el.hidden = true; });
-      all('[data-if="notSent"]').forEach((el) => { el.hidden = false; });
+      showSent(false);
       document.getElementById("main").scrollIntoView();
       document.querySelector('[data-act="options"]').focus();
     }
+    if (node.dataset.act === "back") document.querySelector('[data-act="options"]').focus();
+    if (page === "MiniAudit") keep(false);
     if (page === "MiniAudit" && before === 0 && logic.state.a.length === 1) trackEvent("mini_audit_start");
     if (page === "MiniAudit" && before === 11 && logic.state.a.length === 12) trackEvent("mini_audit_complete");
   });
   all("[data-in]").forEach((input) => {
+    // Select the example number, so typing replaces it
+    let fresh = false;
+    input.addEventListener("focus", () => { fresh = true; input.select(); });
+    input.addEventListener("click", () => { if (fresh) input.select(); fresh = false; });
+    input.addEventListener("keydown", () => { fresh = false; });
     input.addEventListener("input", () => logic.setState({ [input.dataset.in]: input.value }));
     if (input.value !== logic.state[input.dataset.in]) logic.setState({ [input.dataset.in]: input.value });
   });
@@ -114,6 +147,9 @@ all("form[data-form]").forEach((form) => {
     const error = form.querySelector("[data-error]");
     const label = button.textContent;
     const data = new FormData(form);
+    all("[data-url]", form).forEach(({ name, value }) => {
+      if (!/^https?:\/\//i.test(value.trim())) data.set(name, `https://${value.trim()}`);
+    });
     if (page === "MiniAudit") data.append("results", resultsText());
     if (page === "LostLeads") {
       const { leads, buy, sale } = logic.state;
@@ -128,6 +164,7 @@ all("form[data-form]").forEach((form) => {
       if (!response.ok || !result.success) throw new Error("Form was not accepted");
       trackEvent("generate_lead", { form_name: form.dataset.form });
       form.reset();
+      if (page === "MiniAudit") keep(true);
       const before = form.closest('[data-if="notSent"]');
       const after = before.parentElement.querySelector('[data-if="sent"]');
       before.hidden = true;
@@ -140,6 +177,7 @@ all("form[data-form]").forEach((form) => {
     } finally {
       button.disabled = false;
       button.textContent = label;
+      if (!error.hidden) button.focus();
     }
   });
 });

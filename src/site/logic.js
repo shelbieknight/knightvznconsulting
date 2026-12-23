@@ -85,9 +85,10 @@ export class MiniAudit extends DCLogic {
         if (n === 11) setTimeout(() => { const h = document.getElementById('score'); if (h) h.focus(); }, 60);
       } })),
       canBack: n > 0, back: () => this.setState({ a: a.slice(0, -1) }),
-      overall: all ? overall : 'N/A', areas: res,
-      leakTitle: leak >= 0 ? (all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + ['getting found', 'catching leads', 'delivery', 'keeping customers'][leak] : all ? 'No clear leak in your answers' : 'We need a few more answers',
-      leakBody: leak >= 0 ? leaks[leak] + (all ? '' : ' For a full score, start over and use your best guess where you picked "Not sure."') : all ? 'You have a strong base. A closer look could show where to grow next.' : 'You answered "Not sure" in some areas, so we can\'t give you a full score yet. Start over with your best guess, or book a call and we\'ll work through it together.',
+      overall: overall === null ? 'N/A' : overall, areas: res,
+      scope: all || !known.length ? 'Out of 100. Higher is better.' : 'Out of 100 so far, from ' + known.length + ' of 4 areas.',
+      leakTitle: leak >= 0 ? (all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + ['getting found', 'catching leads', 'delivery', 'keeping customers'][leak] : all ? 'No clear leak in your answers' : known.length ? 'No clear leak so far' : 'We need a few more answers',
+      leakBody: leak >= 0 ? leaks[leak] + (all ? '' : ' You picked "Not sure" on some questions, so we left those out. Finding those answers is a good next step.') : all ? 'You have a strong base. A closer look could show where to grow next.' : known.length ? 'You picked "Not sure" on some questions, so we left those out. Finding those answers is a good next step.' : 'You answered "Not sure" in some areas, so we can\'t give you a full score yet. Start over with your best guess, or book a call and we\'ll work through it together.',
       hasFix: fix !== '', fix: fix,
       sent: this.state.sent, notSent: !this.state.sent,
       submit: e => { e.preventDefault(); this.setState({ sent: true }); },
