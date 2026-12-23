@@ -210,5 +210,5 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 .pa li{list-style:none}
 .tf{margin:0 0 18px;max-height:220px;overflow:auto;border:1px solid #7a8496;background:#0f1420;padding:16px;font:inherit;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:#f1f4f9}
 .fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px 72px;align-items:start}
-.fm .fh{position:sticky;top:40px}.fm .prose{margin:0}.fm .prose>h2:first-child{margin-top:0}
-@media (max-width:920px){.fm{grid-template-columns:1fr}.fm .fh{position:static}.fm .prose{max-width:none}.fm .prose p{max-width:none}}
+@media (min-width:921px) and (min-height:680px){.fm .fh{position:sticky;top:40px}}.fm .prose{margin:0}.fm .prose>h2:first-child{margin-top:0}
+@media (max-width:920px){.fm{grid-template-columns:1fr}.fm .prose{max-width:none}.fm .prose p{max-width:none}}

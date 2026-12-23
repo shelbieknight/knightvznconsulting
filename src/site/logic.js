@@ -106,7 +106,7 @@ export class LostLeads extends DCLogic {
     this.state = { leads: '100', buy: '20', sale: '200', sent: false };
   }
   renderVals() {
-    const n = v => Math.max(0, parseFloat(String(v).replace(/[$,\s]/g, '')) || 0);
+    const n = v => Math.min(1e9, Math.max(0, parseFloat(String(v).replace(/[$,\s]/g, '')) || 0));
     const leads = n(this.state.leads), buy = n(this.state.buy), sale = n(this.state.sale);
     const over = buy > leads;
     const none = leads > 0 && buy === leads;

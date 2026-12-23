@@ -137,6 +137,9 @@ const openCost = () => {
 };
 openCost();
 window.addEventListener("hashchange", openCost);
+document.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="/#cost"]')) document.getElementById("cost")?.setAttribute("open", "");
+});
 
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
@@ -274,7 +277,8 @@ all("form[data-form]").forEach((form) => {
     const label = button.textContent;
     const data = new FormData(form);
     all("[data-url]", form).forEach(({ name, value }) => {
-      if (!/^https?:\/\//i.test(value.trim())) data.set(name, `https://${value.trim()}`);
+      const address = value.trim();
+      data.set(name, /^[a-z]+:\/\//i.test(address) ? address : `https://${address}`);
     });
     if (page === "MiniAudit") data.append("results", resultsText());
     if (page === "LostLeads") {
