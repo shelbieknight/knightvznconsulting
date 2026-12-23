@@ -191,7 +191,8 @@ main .pc,main .c3>div{transition:box-shadow .2s}
 .gl li{padding:15px 0;border-bottom:1px solid #2c364a}.gl li:last-child{border:0;padding-bottom:0}
 .prose{margin-left:auto;margin-right:auto}
 [id]{scroll-margin-top:24px}
-@media (max-width:960px){.hx{grid-template-columns:1fr}.wide-only{display:none}}
+@media (max-width:960px){.hx{grid-template-columns:1fr}.wide-only .pa{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide-only .pa li+li{margin:0}}
+@media (max-width:767px){.wide-only{display:none}}
 /* Computer menu in capitals. Screen readers still read normal words */
 nav[aria-label="Main"] a,header .big{text-transform:uppercase;font-size:15px!important;letter-spacing:.045em;font-weight:600!important}
 nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:underline!important}
@@ -210,4 +211,4 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 .tf{margin:0 0 18px;max-height:220px;overflow:auto;border:1px solid #7a8496;background:#0f1420;padding:16px;font:inherit;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:#f1f4f9}
 .fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px 72px;align-items:start}
 .fm .fh{position:sticky;top:40px}.fm .prose{margin:0}.fm .prose>h2:first-child{margin-top:0}
-@media (max-width:920px){.fm{grid-template-columns:1fr}.fm .fh{position:static}}
+@media (max-width:920px){.fm{grid-template-columns:1fr}.fm .fh{position:static}.fm .prose{max-width:none}.fm .prose p{max-width:none}}

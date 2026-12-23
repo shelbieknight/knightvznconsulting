@@ -66,6 +66,7 @@ export class MiniAudit extends DCLogic {
     const known = res.filter(r => r.score !== null);
     const overall = known.length ? Math.round(known.reduce((s, r) => s + r.score, 0) / known.length) : null;
     const all = known.length === 4;
+    const sure = !a.includes(3);
     let leak = -1;
     res.forEach((r, k) => { if (r.score !== null && r.score < 100 && (leak < 0 || r.score < res[leak].score)) leak = k; });
     const tied = res.map((r, k) => k).filter(k => leak >= 0 && k !== leak && res[k].score === res[leak].score);
@@ -87,9 +88,9 @@ export class MiniAudit extends DCLogic {
       } })),
       canBack: n > 0, back: () => this.setState({ a: a.slice(0, -1) }),
       overall: overall === null ? 'N/A' : overall, areas: res,
-      scope: !known.length ? 'No score yet.' : all ? 'Out of 100. Higher is better.' : 'Out of 100 so far, from ' + known.length + ' of 4 areas.',
-      leakTitle: leak >= 0 ? (all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + ['getting found', 'catching leads', 'delivery', 'keeping customers'][leak] : all ? 'No clear leak in your answers' : known.length ? "Your leak may be in what you can't see" : 'We need a few more answers',
-      leakBody: leak >= 0 ? leaks[leak] + (tied.length ? tied.length === 3 ? ' All four areas scored the same, so start here.' : ' ' + tied.map(k => areas[k]).join(' and ') + ' scored the same, so look there next.' : '') + (all ? '' : ' You picked "Not sure" on some questions, so we left those out. Finding those answers is a good next step.') : all ? 'You have a strong base. A closer look could show where to grow next.' : known.length ? 'You picked "Not sure" on some questions, so this score only counts the rest. Start by finding those answers, or book a call and we\'ll work through them together.' : 'You picked "Not sure" too often for us to score you yet. Start over with your best guess, or book a call and we\'ll work through it together.',
+      scope: !known.length ? 'No score yet.' : sure ? 'Out of 100. Higher is better.' : all ? 'Out of 100, not counting your "Not sure" answers.' : 'Out of 100 so far, from ' + known.length + ' of 4 areas.',
+      leakTitle: leak >= 0 ? (all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + ['getting found', 'catching leads', 'delivery', 'keeping customers'][leak] : sure ? 'No clear leak in your answers' : known.length ? "Your leak may be in what you can't see" : 'We need a few more answers',
+      leakBody: leak >= 0 ? leaks[leak] + (tied.length ? tied.length === 3 ? ' All four areas scored the same, so start here.' : ' ' + tied.map(k => areas[k]).join(' and ') + ' scored the same, so look there next.' : '') + (sure ? '' : ' You picked "Not sure" on some questions, so we left those out. Finding those answers is a good next step.') : sure ? 'You have a strong base. A closer look could show where to grow next.' : known.length ? 'You picked "Not sure" on some questions, so this score only counts the rest. Start by finding those answers, or book a call and we\'ll work through them together.' : 'You picked "Not sure" too often for us to score you yet. Start over with your best guess, or book a call and we\'ll work through it together.',
       hasFix: fix !== '', fix: fix,
       callNote: known.length ? 'Bring your score, and Shelbie will go over it with you.' : 'Shelbie will go through the questions with you.',
       sent: this.state.sent, notSent: !this.state.sent,

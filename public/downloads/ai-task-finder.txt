@@ -1,6 +1,6 @@
 Please follow these instructions with me, starting with Step 1.
 
-# Agent Scout Lite
+# AI Task Finder
 
 Help a business owner find up to three repeated tasks that AI could take off their plate, in the order to tackle them.
 
