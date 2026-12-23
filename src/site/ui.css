@@ -40,6 +40,13 @@ main>section>div{padding-top:60px!important;padding-bottom:60px!important}
 .quiz [aria-hidden]{margin-bottom:16px!important}
 .knote{text-align:center;flex-basis:auto;order:2;font-size:16px}
 }
+/* Team application form: two columns on wide screens */
+.jform{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;align-items:start}
+.jform input,.jform select{height:58px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f1f4f9' stroke-width='2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;padding-right:46px!important}
+textarea:focus-visible,select:focus-visible{outline:3px solid #f1f4f9;outline-offset:3px}
+.jform>.wide,.jform>button{grid-column:1/-1}
+@media (max-width:700px){.jform{grid-template-columns:1fr;gap:18px}}
 /* Homepage picker: on small screens the answer opens under the choice you tap */
 .ans,.qn{display:none}
 @media (max-width:920px){
