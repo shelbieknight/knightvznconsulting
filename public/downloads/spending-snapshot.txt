@@ -39,10 +39,11 @@ For money in, use the deposits on the statements. If they didn't share any, use 
 
 - **Card payments aren't spending.** The purchases on the card already count. Count both and you'll count the money twice. If they pay a card but didn't share that card's statement, ask for its total or purchases. If they can't get it, count the payment under "Card spending, details missing" and say so.
 - **Card interest and fees are spending.** Put them under Debt payments.
-- **Old card balances:** add up the month's new card purchases, interest and fees, minus refunds to the card. If they paid the card more than that, count only the extra under Debt payments as "Old card balance." If they paid less, don't add anything, but tell them the card balance grew by about that much.
+- **Old card balances:** do this once, for all the cards and all the months together, never month by month. Many people pay last month's bill, so single months won't match. Add up the new card purchases, interest and fees, minus refunds to the cards. If the card payments add up to more than that, count only the extra under Debt payments as "Old card balance," in the last month. If they add up to less, don't add anything, but tell them their card balances grew by about that much. Leave out any card with missing details.
 - **Moving money between their own accounts isn't spending.** Show savings on its own line: money moved in, minus money moved back out. Money from savings, a new loan or a cash advance isn't income.
 - **Loan payments count as spending** here, because the money left the home. Mortgage and rent go under Home. Car loans go under Car and travel to work. Other loans go under Debt payments.
 - **Refunds** come off the category they belong to. They aren't income.
+- **Money from friends or family,** such as Venmo or Zelle: ask what it was for. If they were paying this person back, take it off that group.
 - **Cash withdrawals** go under "Cash" unless they tell you what the cash was for.
 - **Possible doubles:** if two charges have the same day, store and amount, list them and ask. Don't remove them yourself.
 - **Anything you can't tell** goes under "Not sure yet." Show those charges and ask about the biggest ones.

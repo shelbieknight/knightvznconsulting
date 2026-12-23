@@ -62,7 +62,7 @@ Split the budget between the items, largest first. Before you split it, set asid
 1. Search by type, size limit, color, material and price limit. Example: "natural oak console table, 70 inches or less wide, under 16 inches deep, under $500."
 2. Look at several stores, not only the first result.
 3. Open the product page. Check the full size, price, color, stock, shipping and return rules.
-4. Drop anything that breaks the size limit, the style rule or the budget.
+4. Drop anything that breaks the size limit, the style rule or the budget, or that doesn't suit their allergies, children or pets.
 5. Show the best pick and one backup, with links and one sentence on why.
 
 If a page won't open, mark the item "Check first."

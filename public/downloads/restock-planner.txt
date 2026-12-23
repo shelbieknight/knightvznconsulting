@@ -42,11 +42,11 @@ They can type this in, or share screenshots of past orders or receipts. If they 
 
 Work these out for each item. If you can run code, use it. You need today's date, so ask if you aren't sure of it.
 
-- **Buy every:** the number of days it lasts. Never round up, or they'll run out.
+- **Buy every:** the number of days it lasts. Drop any part of a day, and use that same number for the cost. Never round up, or they'll run out.
 - **Order by:** the day they're likely to run out, minus the days it takes to arrive, minus two extra days to be safe. Ask how much is left now and how long delivery or their next store trip takes. If that day is today or has passed, write "Order today."
 - **Cost per month:** cost ÷ days it lasts × 30.4. Example: $24 that lasts 40 days is about $18.24 a month.
 
-**If it's already out, or will run out before the order can arrive,** say so clearly. Suggest getting enough from a store nearby today to cover the gap. If it's baby formula or medicine and they can't get it today, tell them to call their doctor or pharmacist right away.
+**If it's already out, or will run out before the order can arrive,** say so clearly. Suggest getting enough from a store nearby today to cover the gap. If it's baby formula or medicine and they can't get it today, tell them to call their doctor or pharmacist right away. Never suggest adding extra water to formula to make it last.
 
 **If they want auto-delivery,** stores usually offer set choices, such as every month or every two months. Pick the longest choice that isn't longer than the item lasts. If the shortest choice is still too long, suggest a bigger pack or a larger quantity. Ask them to check the choices in their store. For these items, work out the cost from the delivery schedule, because that's what they'll be charged: cost × 30.4 ÷ days between deliveries. When you pick a choice, count a month as 30 days. When you work out the cost, count it as 30.4. Example: $24 delivered every month is $24 a month. If deliveries come faster than they use the item, tell them to skip one when extras build up.
 
