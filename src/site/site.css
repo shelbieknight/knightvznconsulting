@@ -48,7 +48,7 @@ button[disabled] { opacity: .7; cursor: default; }
 .links h1 { margin: 20px 0 0; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
 .lb { margin: 8px auto 0; max-width: 24em !important; color: #d5dbe8; }
 .links ul { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-.lk { box-sizing: border-box; min-height: 84px; display: flex; flex-direction: column; justify-content: center; border-radius: 42px; border: 2px solid #f1f4f9; padding: 12px 28px; text-decoration: none; color: #f1f4f9; }
+.lk { box-sizing: border-box; min-height: 84px; display: flex; flex-direction: column; justify-content: center; border-radius: 42px; border: 2px solid #f1f4f9; padding: 12px 20px; text-decoration: none; color: #f1f4f9; }
 .lk strong { font-size: 18px; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
 .lk span { font-size: 16px; line-height: 1.35; margin-top: 2px; color: #d5dbe8; }
 .lk:hover { background: #f1f4f9; color: #080b12; } .lk:hover span { color: #2c364a; }
