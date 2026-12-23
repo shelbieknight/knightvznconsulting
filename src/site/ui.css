@@ -118,6 +118,8 @@ header>div{padding-top:12px!important;padding-bottom:12px!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wr{margin:24px 0 0;font-size:18px;color:#c3cad8}
 .wr a{color:#f1f4f9;font-weight:500;display:inline-block;padding:6px 0}
+.opt{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:16px;line-height:1.45;color:#c3cad8;cursor:pointer}
+.opt input{width:24px;height:24px;margin:1px 0 0;accent-color:#7c5cf6;cursor:pointer}
 /* How we help: the four problems as cards */
 .pc{scroll-margin-top:24px}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:18px}

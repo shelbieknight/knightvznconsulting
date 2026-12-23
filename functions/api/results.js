@@ -16,7 +16,7 @@ export function readBody(body) {
   // Letters, spaces, hyphens and apostrophes only, so a name can't carry a link
   const name = String(body.name ?? "").replace(/[^\p{L}\p{M} '’-]/gu, "").trim().slice(0, 40) || "there";
   const source = String(body.source ?? "").replace(/[^\w .-]/g, "").slice(0, 60);
-  return { email, answers, name, source };
+  return { email, answers, name, source, marketing: body.marketing === true };
 }
 
 export function score(answers) {
@@ -86,7 +86,9 @@ export async function onRequestPost({ request, env }) {
     console.error("Results email failed", sent.status);
     return reply(502, false);
   }
-  // Follow-ups only make sense when there is a fix to follow up on
+  // Follow-ups go only to people who didn't opt out, in the United States (other countries
+  // want people to opt in first), and only when there is a fix to follow up on
+  if (!person.marketing || request.cf?.country !== "US") return reply(200, true);
   const added = await send("contacts", {
     email: person.email, updateEnabled: true,
     attributes: { FIRSTNAME: person.name === "there" ? "" : person.name, SCORE: String(r.overall), LEAK: r.leakTitle, FIRST_FIX: r.fix, SECOND_FIX: r.fix2, SOURCE: person.source },

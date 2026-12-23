@@ -259,6 +259,11 @@ all("form[data-form]").forEach((form) => {
       const { leads, buy, sale } = logic.state;
       data.append("numbers", `${leads} leads a month, ${buy} buy, $${sale} a sale. Estimate: ${logic.renderVals().value} a year.`);
     }
+    const saidNo = Boolean(form.querySelector('[name="no_marketing"]')?.checked);
+    if (form.querySelector('[name="no_marketing"]')) {
+      data.delete("no_marketing");
+      data.append("marketing_emails", saidNo ? "NO, do not add to any list" : "OK");
+    }
     const cameFrom = { "Not shared": "source not shared", "Direct or unknown": "came direct or unknown" }[visit.source] || `from ${visit.source}`;
     data.append("came_from", visit.source);
     if (visit.campaign) data.append("campaign", visit.campaign);
@@ -284,7 +289,7 @@ all("form[data-form]").forEach((form) => {
         const mailed = await fetch("/api/results", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: data.get("name"), email: data.get("email"), answers: logic.state.a, source: visit.source }),
+          body: JSON.stringify({ name: data.get("name"), email: data.get("email"), answers: logic.state.a, source: visit.source, marketing: !saidNo }),
         }).then((reply) => reply.ok).catch(() => false);
         if (mailed) document.getElementById("mailed").textContent = `I sent them to ${data.get("email")}. If you don't see the email in a few minutes, check your spam folder.`;
       }
