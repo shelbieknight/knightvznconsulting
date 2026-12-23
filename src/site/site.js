@@ -15,6 +15,22 @@ all("[data-analytics]").forEach((button) => button.addEventListener("click", () 
   labelAnalytics();
 }));
 
+// ---- Phone menu: close it with Escape, a tap outside, or by moving past it
+const menu = document.querySelector(".mnu");
+if (menu) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+  });
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+}
+
 // ---- Phone button bar: only when no other main button is on screen
 const bar = document.querySelector(".stick");
 if (bar && "IntersectionObserver" in window) {
@@ -38,7 +54,7 @@ let logic = null;
 let lastAnswer = -1000;
 
 // Remember mini audit answers in this browser tab, so a refresh or the Back button doesn't lose them
-const KEEP = "mini-audit";
+const KEEP = "mini-audit-10";
 const keep = (sent) => {
   try { sessionStorage.setItem(KEEP, JSON.stringify({ a: logic.state.a, sent })); } catch { /* storage is off */ }
 };
@@ -69,10 +85,11 @@ if (Logic) {
   logic.onChange = draw;
   if (page === "MiniAudit") {
     const { a, sent } = kept();
-    if (Array.isArray(a) && a.length <= 12 && a.every((x) => [0, 1, 2, 3].includes(x))) {
+    if (Array.isArray(a) && a.length <= logic.renderVals().total && a.every((x) => [0, 1, 2, 3].includes(x))) {
       logic.setState({ a });
-      if (sent && a.length === 12) showSent(true);
+      if (sent && a.length === logic.renderVals().total) showSent(true);
     }
+    draw();
   }
 
   document.addEventListener("click", (event) => {
@@ -96,7 +113,10 @@ if (Logic) {
     if (node.dataset.act === "back") document.querySelector('[data-act="options"]').focus();
     if (page === "MiniAudit") keep(false);
     if (page === "MiniAudit" && before === 0 && logic.state.a.length === 1) trackEvent("mini_audit_start");
-    if (page === "MiniAudit" && before === 11 && logic.state.a.length === 12) trackEvent("mini_audit_complete");
+    if (page === "MiniAudit" && node.dataset.act === "options" && logic.state.a.length === logic.renderVals().total) {
+      trackEvent("mini_audit_complete");
+      window.scrollTo(0, 0);
+    }
   });
   all("[data-in]").forEach((input) => {
     // Select the example number, so typing replaces it
