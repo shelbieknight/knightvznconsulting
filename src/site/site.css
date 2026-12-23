@@ -57,3 +57,4 @@ button[disabled] { opacity: .7; cursor: default; }
 .so a { display: grid; place-items: center; width: 48px; height: 48px; }
 .lf { margin: 22px auto 0; font-size: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; align-items: center; }
 .lf a, .lf button { padding: 10px 0; background: none; border: 0; color: #f1f4f9; text-decoration: underline; cursor: pointer; font-size: 16px; }
+.links .lh { margin: 14px 0 -2px; font-size: 19px; line-height: 1.2; font-weight: 700; color: #f1f4f9; }
