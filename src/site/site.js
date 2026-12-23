@@ -162,7 +162,9 @@ all("form[data-form]").forEach((form) => {
       const response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: data });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error("Form was not accepted");
-      trackEvent("generate_lead", { form_name: form.dataset.form });
+      // Team applications get their own event, so they don't count as sales leads
+      if (form.dataset.form === "team_application") trackEvent("team_application");
+      else trackEvent("generate_lead", { form_name: form.dataset.form });
       form.reset();
       if (page === "MiniAudit") keep(true);
       const before = form.closest('[data-if="notSent"]');
