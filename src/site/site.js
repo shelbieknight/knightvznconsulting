@@ -15,6 +15,51 @@ all("[data-analytics]").forEach((button) => button.addEventListener("click", () 
   labelAnalytics();
 }));
 
+// ---- Where this visit started, so a lead email can say "Instagram" or "Google"
+// Kept in this browser tab only. Skipped when the visitor has analytics turned off.
+const SITES = [
+  [/instagram|^ig$/, "Instagram"], [/linkedin|lnkd/, "LinkedIn"], [/facebook|^fb/, "Facebook"], [/tiktok/, "TikTok"],
+  [/chatgpt|openai/, "ChatGPT"], [/claude/, "Claude"], [/perplexity/, "Perplexity"], [/gemini/, "Gemini"], [/copilot/, "Copilot"],
+  [/google/, "Google"], [/bing/, "Bing"], [/duckduckgo/, "DuckDuckGo"], [/youtube|youtu\.be/, "YouTube"], [/mail/, "Email"],
+];
+const findSource = () => {
+  const tags = new URLSearchParams(window.location.search);
+  let from = (tags.get("utm_source") || "").toLowerCase();
+  if (!from && document.referrer) {
+    const host = new URL(document.referrer).hostname.replace(/^www\./, "");
+    if (host !== window.location.hostname.replace(/^www\./, "")) from = host;
+  }
+  const known = SITES.find(([test]) => test.test(from));
+  return {
+    source: known ? known[1] : from.slice(0, 60) || "Direct or unknown",
+    campaign: (tags.get("utm_campaign") || "").slice(0, 60),
+    landing: window.location.pathname,
+  };
+};
+const visit = (() => {
+  if (!analyticsOn()) return { source: "Not shared", campaign: "", landing: "" };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("visit"));
+    if (saved) return saved;
+    const found = findSource();
+    sessionStorage.setItem("visit", JSON.stringify(found));
+    return found;
+  } catch {
+    return findSource();
+  }
+})();
+
+// Tell Calendly which page and source a booking came from
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="https://calendly.com"]');
+  if (!link || !analyticsOn()) return;
+  const url = new URL(link.href);
+  url.searchParams.set("utm_source", visit.source.toLowerCase().replace(/\W+/g, "-"));
+  url.searchParams.set("utm_medium", "website");
+  url.searchParams.set("utm_content", window.location.pathname.replace(/\W+/g, "") || "home");
+  link.href = url.href;
+}, true);
+
 // ---- Phone menu: close it with Escape, a tap outside, or by moving past it
 const menu = document.querySelector(".mnu");
 if (menu) {
@@ -174,6 +219,16 @@ all("form[data-form]").forEach((form) => {
     if (page === "LostLeads") {
       const { leads, buy, sale } = logic.state;
       data.append("numbers", `${leads} leads a month, ${buy} buy, $${sale} a sale. Estimate: ${logic.renderVals().value} a year.`);
+    }
+    const cameFrom = { "Not shared": "source not shared", "Direct or unknown": "came direct or unknown" }[visit.source] || `from ${visit.source}`;
+    data.append("came_from", visit.source);
+    if (visit.campaign) data.append("campaign", visit.campaign);
+    if (visit.landing) data.append("first_page", visit.landing);
+    if (page === "MiniAudit") {
+      const { overall, leakTitle } = logic.renderVals();
+      data.set("subject", `Mini audit: ${overall}${overall === "N/A" ? "" : " out of 100"}, ${cameFrom}. ${leakTitle}`);
+    } else if (form.dataset.form !== "team_application") {
+      data.set("subject", `${data.get("subject")}, ${cameFrom}`);
     }
     error.hidden = true;
     button.disabled = true;
