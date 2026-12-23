@@ -36,7 +36,7 @@ They can type this in, or share screenshots of past orders or receipts. If they 
 
 **If they don't know how long something lasts,** use their past orders. For each purchase except the last, take the days until the next purchase and divide by the number of packs they bought that first time. That's how long one pack lasted. Put those numbers in order and use the middle one. If there are two in the middle, use the smaller. Then multiply by the packs they buy each time now. Example: 1 pack, then 2 packs 30 days later, then 1 pack 60 days after that. One pack lasts 30 days. If pack sizes changed, compare by ounces or count. Say it's an estimate. If they ran out before buying again, the real number is shorter, so ask.
 
-**If there's no past order to use,** ask them to write today's date on the next one they open. Mark it "Track first" and leave it out of the totals.
+**If there's no past order, or only one,** and they can't guess, ask them to write today's date on the next one they open. Mark it "Track first" and leave it out of the totals.
 
 ## Step 3: Do the math
 
