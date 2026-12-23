@@ -1,4 +1,8 @@
 /agent-scout-lite /ai-task-finder 301
 /mini-audit /free-audit 301
-/ig /links?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
-/li /links?utm_source=linkedin&utm_medium=social&utm_campaign=profile 302
+/ig /shelbie?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
+/li /shelbie?utm_source=linkedin&utm_medium=social&utm_campaign=profile 302
+/links /shelbie 302
+/shelby /shelbie 302
+/Shelbie /shelbie 302
+/Shelby /shelbie 302
