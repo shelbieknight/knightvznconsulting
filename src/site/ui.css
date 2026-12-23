@@ -100,6 +100,7 @@ main h2.sh{font-stretch:108%;font-weight:700;font-size:clamp(28px,3.3vw,42px);li
 main h2.ch{font-stretch:108%;font-weight:700;font-size:clamp(30px,3.7vw,48px);line-height:1.12;letter-spacing:-.024em;text-wrap:balance;max-width:15em}
 main p,main li{text-wrap:pretty}
 .cl{text-align:center}
+@media (max-width:640px){main dl dd{font-size:clamp(38px,12.4vw,54px)!important}}
 .cl>h2,.cl>p{margin-left:auto!important;margin-right:auto!important}
 .cl>div{justify-content:center}
 main p{max-width:36em}
