@@ -279,6 +279,15 @@ all("form[data-form]").forEach((form) => {
       // Team applications get their own event, so they don't count as sales leads
       if (form.dataset.form === "team_application") trackEvent("team_application");
       else trackEvent("generate_lead", { form_name: form.dataset.form });
+      if (page === "MiniAudit") {
+        // Email the results too. If that doesn't work, the download is still there.
+        const mailed = await fetch("/api/results", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: data.get("name"), email: data.get("email"), answers: logic.state.a, source: visit.source }),
+        }).then((reply) => reply.ok).catch(() => false);
+        if (mailed) document.getElementById("mailed").textContent = `I sent them to ${data.get("email")}. If you don't see the email in a few minutes, check your spam folder.`;
+      }
       form.reset();
       if (page === "MiniAudit") keep(true);
       const before = form.closest('[data-if="notSent"]');

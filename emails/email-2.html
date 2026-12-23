@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Did you get to it?</title></head>
+<body style="margin:0;background:#ffffff;color:#171b26;font:17px/1.55 Arial,Helvetica,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden">One small fix, and what I'd do after it.</div>
+<div style="max-width:600px;padding:28px 22px">
+<p style="margin:0 0 18px">Hi {{ contact.FIRSTNAME | default : "there" }},</p>
+<p style="margin:0 0 18px">Did you get a chance to try this yet?</p>
+<p style="margin:0 0 18px;border-left:4px solid #6d4ff0;padding:4px 0 4px 16px">{{ contact.FIRST_FIX }}</p>
+{% if contact.SECOND_FIX %}<p style="margin:0 0 18px">If you did, here's what I'd do next:</p>
+<p style="margin:0 0 18px;border-left:4px solid #6d4ff0;padding:4px 0 4px 16px">{{ contact.SECOND_FIX }}</p>
+{% endif %}<p style="margin:0 0 18px">If you didn't, that's normal. The reason most leaks stay open is that nobody has time to fix them. Pick a day this week and put 30 minutes on your calendar for it.</p>
+<p style="margin:0 0 18px">Stuck on something? Reply and tell me where. I read these myself.</p>
+<p style="margin:0 0 18px">Shelbie</p>
+<p style="margin:34px 0 0;padding-top:16px;border-top:1px solid #dfe2ec;font-size:14px;color:#565d70">You're getting this because you took the mini audit at knightvzn.ai.<br>KnightVzn, [MAILING ADDRESS]<br><a href="{{ unsubscribe }}" style="color:#565d70">Unsubscribe</a></p>
+</div></body></html>
