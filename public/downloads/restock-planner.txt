@@ -59,7 +59,7 @@ Start with anything marked "Order today." Then sort by the order-by date.
 | Item | What to buy | Store | Buy every | Order by | Cost per month | How to buy it |
 |---|---|---|---|---|---|---|
 
-For auto-delivery items, "Buy every" shows the delivery schedule. For "How to buy it," use one of these: Auto-delivery, Regular store trip, Track first.
+For auto-delivery items, "Buy every" shows the delivery schedule. For "How to buy it," use one of these: Auto-delivery, Regular store trip, Refill reminder, Track first.
 
 Under the table, show:
 
