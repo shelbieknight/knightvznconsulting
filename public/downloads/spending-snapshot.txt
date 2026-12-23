@@ -71,9 +71,9 @@ Show your groups and any guesses in a short list. Ask them to fix anything that'
 
 Left over = money in − money spent − moved to savings. If more came out of savings than went in, "Moved to savings" is below zero, so write "$300 taken from savings" and add it back in. If the left over number is below zero, say so plainly and kindly.
 
-**Card debt,** one line for all the cards and the whole time together, not month by month:
+**Card debt,** one line for all the cards and all the months you show, not month by month:
 
-- New charges = purchases, interest, fees, cash advances and balances moved in from another card, minus refunds and credits.
+- New charges = purchases, interest, fees, cash advances and balances moved in from another card, minus refunds and credits on the cards.
 - Take the card payments and subtract the new charges. A balance moved off a card counts as a payment on that card. Leave out any card with missing details, or if you don't know what they paid on it, and say so.
 - If payments were higher, write "Card debt went down by about $300." Then show what's left over for all the months together after taking that out too.
 - If new charges were higher, write "Card debt went up by about $300. That part of the spending hasn't been paid yet."
