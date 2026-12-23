@@ -252,19 +252,19 @@ document.getElementById("dl-results")?.addEventListener("click", (event) => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
-// ---- AI task finder: the text to copy is fetched once the form is sent
+// ---- AI task finder and home bundle: the text to copy is fetched once the form is sent
 const loadText = async (box) => {
-  const pre = box.querySelector("[data-load]");
-  if (!pre) return;
-  try {
-    const response = await fetch(pre.dataset.load);
-    if (!response.ok) throw new Error("Text did not load");
-    pre.textContent = await response.text();
-  } catch {
-    pre.hidden = true;
-    box.querySelector("[data-copy]").hidden = true;
-    box.querySelector("[role=status]").textContent = "Download the zip, open PASTE-INTO-ANY-AI, and paste the text into a new chat in your AI tool.";
-  }
+  await Promise.all(all("[data-load]", box).map(async (pre) => {
+    try {
+      const response = await fetch(pre.dataset.load);
+      if (!response.ok) throw new Error("Text did not load");
+      pre.textContent = await response.text();
+    } catch {
+      pre.hidden = true;
+      box.querySelector(`[data-copy="${pre.id}"]`).hidden = true;
+      box.querySelector("[role=status]").textContent = "Download the zip, open PASTE-INTO-ANY-AI, and paste the text into a new chat in your AI tool.";
+    }
+  }));
 };
 
 // ---- Forms: send to Shelbie's inbox through Web3Forms
@@ -285,6 +285,7 @@ all("form[data-form]").forEach((form) => {
       const { leads, buy, sale } = logic.state;
       data.append("numbers", `${leads} leads a month, ${buy} buy, $${sale} a sale. Estimate: ${logic.renderVals().value} a year.`);
     }
+    if (form.dataset.form === "ai_at_home") data.set("tips", data.get("tips") ? "Yes, send tips and offers" : "NO, do not add to any list");
     const cameFrom = { "Not shared": "source not shared", "Direct or unknown": "came direct or unknown" }[visit.source] || `from ${visit.source}`;
     data.append("came_from", visit.source);
     if (visit.campaign) data.append("campaign", visit.campaign);
@@ -302,11 +303,13 @@ all("form[data-form]").forEach((form) => {
       const response = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: data });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error("Form was not accepted");
-      // Team applications get their own event, so they don't count as sales leads
+      // Team applications and the home bundle get their own events, so they don't count as sales leads
       if (form.dataset.form === "team_application") trackEvent("team_application");
+      else if (form.dataset.form === "ai_at_home") trackEvent("home_bundle_request");
       else trackEvent("generate_lead", { form_name: form.dataset.form });
       form.reset();
       if (page === "MiniAudit") keep(true);
+      if (form.dataset.form === "ai_at_home") { try { sessionStorage.setItem("kv-home-bundle", "1"); } catch { /* the tools still show now */ } }
       const before = form.closest('[data-if="notSent"]');
       const after = before.parentElement.querySelector('[data-if="sent"]');
       await loadText(after);
@@ -324,6 +327,20 @@ all("form[data-form]").forEach((form) => {
     }
   });
 });
+
+// Phones often reload the page after someone switches to their AI app, so keep the tools showing in that tab
+const homeForm = document.querySelector('form[data-form="ai_at_home"]');
+if (homeForm) {
+  let had = false;
+  try { had = sessionStorage.getItem("kv-home-bundle") === "1"; } catch { /* show the form */ }
+  if (had) {
+    const before = homeForm.closest('[data-if="notSent"]');
+    const after = before.parentElement.querySelector('[data-if="sent"]');
+    before.hidden = true;
+    after.hidden = false;
+    loadText(after);
+  }
+}
 
 all("[data-copy]").forEach((button) => {
   button.addEventListener("click", async () => {

@@ -58,3 +58,4 @@ button[disabled] { opacity: .7; cursor: default; }
 .lf { margin: 22px auto 0; font-size: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; align-items: center; }
 .lf a, .lf button { padding: 10px 0; background: none; border: 0; color: #f1f4f9; text-decoration: underline; cursor: pointer; font-size: 16px; }
 .links .lh { margin: 14px 0 -2px; font-size: 19px; line-height: 1.2; font-weight: 700; color: #f1f4f9; }
+.bt + .bt { margin-top: 26px; padding-top: 24px; border-top: 1px solid #2c364a; }
