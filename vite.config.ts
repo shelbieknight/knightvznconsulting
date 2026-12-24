@@ -16,7 +16,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   build: {
     rollupOptions: {
-      input: fs.readdirSync(__dirname).filter((file) => file.endsWith(".html")),
+      input: [
+        ...fs.readdirSync(__dirname),
+        ...fs.readdirSync(path.join(__dirname, "blog")).map((file) => `blog/${file}`),
+      ].filter((file) => file.endsWith(".html")),
     },
   },
   resolve: {
