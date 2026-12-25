@@ -87,6 +87,12 @@ const clearTrackingCookies = () => {
   });
 };
 
+// Set by the server on /team-off (see public/_headers), so it lasts longer than browser storage does on iPhones.
+const isTeam = () => /(?:^|;\s*)kv-team=1/.test(document.cookie);
+const clearTeam = () => {
+  document.cookie = "kv-team=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+};
+
 export const saveChoice = (choice: CookieChoice) => {
   sessionChoice = choice;
   try {
@@ -95,6 +101,7 @@ export const saveChoice = (choice: CookieChoice) => {
     // Storage is blocked: the choice still applies to this page view.
   }
   if (choice === "granted") {
+    clearTeam();
     (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = false;
     if (loaded) {
       w.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
@@ -119,6 +126,7 @@ export const trackEvent = (name: string, params: Record<string, string> = {}) =>
 
 let sessionChoice: CookieChoice | null = null;
 export const analyticsOn = () => {
+  if (isTeam()) return false;
   const choice = sessionChoice ?? getChoice();
   return choice === "granted" || (choice === null && !needsOptIn());
 };
