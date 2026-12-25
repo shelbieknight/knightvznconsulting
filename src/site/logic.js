@@ -125,3 +125,79 @@ export class LostLeads extends DCLogic {
     };
   }
 }
+
+// Anthony's email, filled in for the visitor to read before they send it
+const mailTo = (subject, lines) => `mailto:anthony@knightvzn.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+const noPrivate = '(Please leave out bank details and tax documents.)';
+
+export class BooksCheck extends DCLogic {
+  constructor() {
+    super();
+    this.state = { last: '', match: '', mix: '', hand: '', know: '' };
+  }
+  renderVals() {
+    const s = this.state;
+    const keys = ['last', 'match', 'mix', 'hand', 'know'];
+    const left = keys.filter(k => s[k] === '').length;
+    const [last, match, mix, hand, know] = keys.map(k => Number(s[k]));
+    const behind = last >= 1 && last <= 4;
+    const titles = ["You're caught up", "You're a little behind", "You're a few months behind", "You're most of a year behind", "You're more than a year behind", "Let's find your starting line", "You're starting fresh"];
+    const bodies = [
+      'Nice work. Now the job is keeping it that way.',
+      'This is a good time to catch up, while you still remember what each charge was for.',
+      "It happens. You don't have to fix it all at once. Work through one month at a time, oldest first.",
+      "It happens to busy owners. Start with the oldest month that's missing and work forward.",
+      "You're not the first, and it can be sorted out. Start with the oldest month that's missing and work forward.",
+      "Not knowing is common. Once you know the last month that's finished, you'll know how much there is to do.",
+      "Everyone starts somewhere. You don't need to fix everything at once."
+    ];
+    const close = last === 0 && match !== 0;
+    const steps = [];
+    if (last === 5) steps.push('Open your books and find the last month with every sale and bill in it. Everything after that is what needs catching up.');
+    if (last === 6) steps.push('Download your bank and card statements for this year. A bookkeeper will ask for those first.');
+    if (behind) steps.push("Download your bank and card statements for each month that's missing. A bookkeeper will ask for those first.");
+    if (mix === 2) steps.push('Pick one bank account and one card for the business, and stop mixing starting today.');
+    if (match !== 0) steps.push("Check your last finished month against your bank and card statements. Every line should have a match.");
+    if (hand >= 1) steps.push('Look at connecting the tools you use for orders with your accounting system, so there\'s less to enter by hand.');
+    if (mix === 1) steps.push('Move the last few personal charges off your business accounts.');
+    if (know >= 1) steps.push("Once a month is finished, open its profit and loss report and look at the last line. That's what you made.");
+    if (!steps.length) steps.push('Pick one day each month to finish your books, and protect it.');
+    const done = left === 0;
+    const pick = k => document.querySelector(`[data-in="${k}"] option:checked`)?.textContent || '';
+    const ask = { last: 'Last month finished', match: 'Books match statements', mix: 'Business and personal apart', hand: 'How sales get in', know: 'Know what I made last month' };
+    return {
+      ...s, asking: !done, done, togo: left === 1 ? '1 question to go.' : `${left} questions to go.`,
+      title: close ? "You're close" : titles[last] || '',
+      body: close ? "You're up to date, but the books may not match the bank yet. That check is what makes the numbers safe to use." : bodies[last] || '',
+      buyer: last === 0 && match === 0 && mix === 0
+        ? "You'd have finished books to show them. Even if you never sell, that's a strong place to be."
+        : last === 0
+          ? "You'd have books to show, but they'd likely have questions. Fix the steps below before anyone asks."
+          : "You wouldn't have finished books to show them yet. Even if you never sell, getting there tells you what your business really makes.",
+      first: steps[0], next: steps[1] || '', hasNext: steps.length > 1,
+      mail: done ? mailTo('Help with my books', ['Hi Anthony,', '', 'My business is:', '', 'I took the books checkup. My answers:', ...keys.map(k => `${ask[k]}: ${pick(k)}`), '', noPrivate]) : ''
+    };
+  }
+}
+
+export class RealPay extends DCLogic {
+  constructor() {
+    super();
+    this.state = { sales: '40000', work: '16000', other: '14000', pay: '6000' };
+  }
+  renderVals() {
+    const s = this.state;
+    const n = v => Math.min(1e9, Math.max(0, parseFloat(String(v).replace(/[$,\s]/g, '')) || 0));
+    const ok = n(s.sales) > 0 && ['work', 'other', 'pay'].every(k => String(s[k]).trim() !== '');
+    const sales = n(s.sales), left = Math.round(sales - n(s.work) - n(s.other) - n(s.pay));
+    const cents = Math.round(left / sales * 100);
+    const share = cents < 1 ? 'less than 1 cent' : cents === 1 ? 'about 1 cent' : `about ${cents} cents`;
+    return {
+      ...s, ok, notOk: !ok,
+      note: !ok ? 'Fill in all four numbers to see what\'s left. Use 0 if you don\'t have one.' : left < 0 ? "After your costs and your own pay, you're short" : "After your costs and your own pay, there's",
+      value: '$' + Math.abs(left).toLocaleString('en-US'),
+      after: left < 0 ? 'each month. More is going out than coming in.' : left === 0 ? "left each month. You're covering everything, with nothing extra." : `left each month. That's ${share} of every dollar you bring in.`,
+      mail: mailTo('Help with my books', ['Hi Anthony,', '', 'My business is:', '', 'I need help with:', '', noPrivate])
+    };
+  }
+}

@@ -1,6 +1,6 @@
 import "./site.css";
 import { analyticsOn, initAnalytics, saveChoice, trackEvent } from "../lib/analytics";
-import { LostLeads, Main, MiniAudit } from "./logic";
+import { BooksCheck, LostLeads, Main, MiniAudit, RealPay } from "./logic";
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -49,8 +49,8 @@ const visit = (() => {
   }
 })();
 
-// Someone whose visit started on Anthony's links page is his lead
-const fromAnthony = /^\/anthony(\.html|\/)?$/i.test(visit.landing);
+// Someone whose visit started on Anthony's links page or one of his tools is his lead
+const fromAnthony = /^\/(anthony|books-checkup|what-you-really-make)(\.html|\/)?$/i.test(visit.landing);
 
 // Tell Calendly which page and source a booking came from
 document.addEventListener("click", (event) => {
@@ -147,7 +147,7 @@ document.addEventListener("click", (event) => {
 
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
-const Logic = { Main, MiniAudit, LostLeads }[page];
+const Logic = { Main, MiniAudit, LostLeads, BooksCheck, RealPay }[page];
 let logic = null;
 let lastAnswer = -1000;
 
@@ -173,6 +173,7 @@ if (Logic) {
       const text = String(read(values, node.dataset.t) ?? "");
       if (node.textContent !== text) node.textContent = text;
     });
+    if (values.mail) all("[data-mail]").forEach((link) => { link.href = values.mail; });
     all("[data-w]").forEach((node) => { node.style.width = read(values, node.dataset.w); });
     all("[data-if]").forEach((node) => {
       const key = node.dataset.if;
@@ -181,6 +182,7 @@ if (Logic) {
     all('[data-act="people"]').forEach((node) => node.setAttribute("aria-pressed", String(values.people[node.dataset.i].on)));
   };
   logic.onChange = draw;
+  if (page === "BooksCheck" || page === "RealPay") draw();
   if (page === "MiniAudit") {
     const { a, sent } = kept();
     if (Array.isArray(a) && a.length <= logic.renderVals().total && a.every((x) => [0, 1, 2, 3].includes(x))) {
@@ -219,8 +221,8 @@ if (Logic) {
   all("[data-in]").forEach((input) => {
     // Select the example number, so typing replaces it
     let fresh = false;
-    input.addEventListener("focus", () => { fresh = true; input.select(); });
-    input.addEventListener("click", () => { if (fresh) input.select(); fresh = false; });
+    input.addEventListener("focus", () => { fresh = true; input.select?.(); });
+    input.addEventListener("click", () => { if (fresh) input.select?.(); fresh = false; });
     input.addEventListener("keydown", () => { fresh = false; });
     input.addEventListener("input", () => logic.setState({ [input.dataset.in]: input.value }));
     if (input.value !== logic.state[input.dataset.in]) logic.setState({ [input.dataset.in]: input.value });
