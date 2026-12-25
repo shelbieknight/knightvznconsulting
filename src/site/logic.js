@@ -41,14 +41,14 @@ export class MiniAudit extends DCLogic {
       ['Does every new lead hear back within one business day?', 'Set up an automatic reply that goes out right away and tells people what happens next.'],
       ['When a lead goes quiet, do you follow up more than once?', 'Write three short follow-up messages and send them over two weeks.'],
       ['Could the work keep moving if you took a week off?', 'Write down the steps for the one task that only you know how to do.'],
-      ['Can you see your key numbers without building a report by hand?', 'Choose three numbers that matter and put them on one page you check every Monday.'],
+      ['Can you quickly see your key numbers, like sales, leads and what you really made last month?', 'Put three numbers on one page you check every Monday: sales, new leads, and what was left after costs and your own pay.'],
       ['Have past customers heard from you in the last 30 days?', 'Send past customers one helpful email this week, and invite them to come back.'],
       ['Is there a clear next thing for customers to buy, renew or book?', 'Decide what customers should do next, and tell them within a week of their purchase.']
     ];
     const leaks = [
-      "The right people may not be finding you, or it's hard to tell what's working. Fixing this gives you more leads to follow up with.",
+      "The right people may not be finding you, or it's hard to tell what's working. Fixing this can bring you more leads to follow up with.",
       'People are interested, but some may slip away before they buy. This is often the quickest one to fix, because the leads are already yours.',
-      'Some of your work may depend on you, on tasks done by hand, or on customers guessing what happens next. That makes it hard to take on more customers.',
+      "Some of your work may depend on you, on tasks done by hand, or on numbers you can't easily see. That makes it hard to take on more customers.",
       'You work hard to win customers, but some may drift away. People who already bought from you are a good place to start.'
     ];
     const pts = [2, 1, 0, null];
@@ -109,12 +109,13 @@ export class LostLeads extends DCLogic {
   renderVals() {
     const n = v => Math.min(1e9, Math.max(0, parseFloat(String(v).replace(/[$,\s]/g, '')) || 0));
     const leads = n(this.state.leads), buy = n(this.state.buy), sale = n(this.state.sale);
-    const over = buy > leads;
+    const over = leads > 0 && buy > leads;
     const none = leads > 0 && buy === leads;
-    const ok = !over && !none && leads > 0 && sale > 0 && String(this.state.buy).trim() !== '';
+    const minus = [this.state.leads, this.state.buy, this.state.sale].some(v => parseFloat(v) < 0);
+    const ok = !minus && !over && !none && leads > 0 && sale > 0 && String(this.state.buy).trim() !== '';
     const lost = Math.round(Math.max(0, leads - buy));
     const year = Math.round(lost * 0.05 * sale * 12);
-    const note = over ? "Check your numbers. Buyers can't be more than leads." : none ? 'Every lead buys. Your next step is bringing in more of them.' : !ok ? 'Fill in all three numbers to see your estimate.' : lost.toLocaleString('en-US') + (lost === 1 ? " lead a month doesn't buy." : " leads a month don't buy.") + ' If you won back 5 out of every 100, that would be about';
+    const note = minus ? 'Use 0 or more in each box.' : over ? "Check your numbers. Buyers can't be more than leads." : none ? 'Every lead buys. Your next step is bringing in more of them.' : !ok && [this.state.leads, this.state.buy, this.state.sale].every(v => String(v).trim() !== '') ? 'Use numbers above 0 for leads and for one sale.' : !ok ? 'Fill in all three numbers to see your estimate.' : lost.toLocaleString('en-US') + (lost === 1 ? " lead a month doesn't buy." : " leads a month don't buy.") + ' If you won back 5 out of every 100, that would be about';
     return {
       leads: this.state.leads, buy: this.state.buy, sale: this.state.sale,
       set_leads: e => this.setState({ leads: e.target.value }),
@@ -122,6 +123,91 @@ export class LostLeads extends DCLogic {
       set_sale: e => this.setState({ sale: e.target.value }),
       note: note, ok: ok, sent: this.state.sent, notSent: !this.state.sent, submit: e => { e.preventDefault(); this.setState({ sent: true }); },
       value: '$' + year.toLocaleString('en-US')
+    };
+  }
+}
+
+// Anthony's email, filled in for the visitor to read before they send it
+const mailTo = (subject, lines) => `mailto:anthony@knightvzn.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+const noPrivate = '(Please leave out bank details and tax documents.)';
+
+export class BooksCheck extends DCLogic {
+  constructor() {
+    super();
+    this.state = { last: '', match: '', mix: '', hand: '', know: '' };
+  }
+  renderVals() {
+    const s = this.state;
+    const keys = ['last', 'match', 'mix', 'hand', 'know'];
+    const left = keys.filter(k => s[k] === '').length;
+    const [last, match, mix, hand, know] = keys.map(k => Number(s[k]));
+    const behind = last >= 1 && last <= 4;
+    const titles = ["You're caught up", "You're a little behind", "You're a few months behind", "You're most of a year behind", "You're more than a year behind", "Let's find your starting line", "You're starting fresh"];
+    const bodies = [
+      mix ? 'Nice work. The next job is keeping business and personal spending apart.' : 'Nice work. Now the job is keeping it that way.',
+      'This is a good time to catch up, while you still remember what each charge was for.',
+      "It happens. You don't have to fix it all at once. Work through one month at a time, oldest first.",
+      "It happens to busy owners. Start with the oldest month that's missing and work forward.",
+      "You're not the first, and it can be sorted out. Start with the oldest month that's missing and work forward.",
+      "Not knowing is common. Once you know the last month that's finished, you'll know how much there is to do.",
+      "Everyone starts somewhere. You don't need to fix everything at once."
+    ];
+    const noSales = last === 0 && hand === 3;
+    const close = last === 0 && match !== 0;
+    const steps = [];
+    if (noSales) steps.push("Add your sales to your books, starting with last month's.");
+    if (last === 5) steps.push('Open your books and find the last month ' + (hand === 3 ? 'you worked on' : 'with every sale and bill in it') + '. Everything after that is what needs catching up.');
+    if (last === 6) steps.push('Download your bank and card statements for this year and last year. A bookkeeper will ask for those first.');
+    if (behind) steps.push("Download your bank and card statements for each month that's missing. A bookkeeper will ask for those first.");
+    if (hand === 3 && !noSales) steps.push("Get your sales into your books. Without them, you can't see what you made.");
+    if (mix === 2) steps.push('Pick one bank account and one card for the business, and stop mixing starting today.');
+    if (match !== 0 && last !== 6) steps.push("Check your last finished month against your bank and card statements. Every line should have a match.");
+    if (mix === 1) steps.push('Move the last few personal charges off your business accounts.');
+    if (hand === 1 || hand === 2) steps.push("Look at connecting the tools you use for sales to your accounting system, so there's less to type in by hand.");
+    if (know >= 1) steps.push("When you finish a month, open its profit and loss report and look at the last line. That's your profit. Money you took out for yourself may not be counted there.");
+    if (!steps.length) steps.push('Pick one day each month to finish your books, and protect it.');
+    const done = left === 0;
+    const pick = k => document.querySelector(`[data-in="${k}"] option:checked`)?.textContent || '';
+    const ask = { last: 'Books finished through', match: 'Books match statements', mix: 'Business and personal apart', hand: 'How sales get in', know: 'Know what I made last month' };
+    return {
+      ...s, asking: !done, done, togo: left === 1 ? '1 question to go.' : `${left} questions to go.`,
+      title: noSales ? 'Your sales are missing' : close ? "You're close" : titles[last] || '',
+      body: noSales ? "Until your sales are in your books, you can't see what you really made." : close ? "You're up to date, but the books may not match the bank yet. That check is what makes the numbers safe to use." : bodies[last] || '',
+      ready: last === 0 && match === 0 && mix === 0 && !noSales
+        ? "You'd have finished books to hand your tax preparer. They're also what a buyer would ask to see, if you ever sell."
+        : noSales ? "You'd be handing over unfinished books, because your sales aren't in them. Starting now gives you more room."
+        : last === 0
+          ? `You'd have books to hand over, but your tax preparer may come back with questions. ${steps.length > 1 ? 'The steps below will help.' : 'Start with the step below.'}`
+          : last >= 5 ? "You'd be racing to get your books together. Starting now gives you more room."
+          : "You'd be handing over unfinished books, or racing to finish them. Starting now gives you more room.",
+      first: steps[0], next: steps[1] || '', hasNext: steps.length > 1,
+      mail: done ? mailTo('Help with my books', ['Hi Anthony,', '', 'My business is:', '', 'I took the books checkup. My answers:', ...keys.map(k => `${ask[k]}: ${pick(k)}`), '', noPrivate]) : ''
+    };
+  }
+}
+
+export class RealPay extends DCLogic {
+  constructor() {
+    super();
+    this.state = { sales: '40000', work: '16000', other: '14000', pay: '6000' };
+  }
+  renderVals() {
+    const s = this.state;
+    const n = v => Math.min(1e9, Math.max(0, parseFloat(String(v).replace(/[$,\s]/g, '')) || 0));
+    const minus = Object.values(s).some(v => parseFloat(v) < 0);
+    const full = Object.values(s).every(v => String(v).trim() !== '');
+    const ok = !minus && full && Object.values(s).some(v => n(v) > 0);
+    const sales = n(s.sales), left = Math.round(sales - n(s.work) - n(s.other) - n(s.pay));
+    const cents = Math.round(left / sales * 100);
+    const share = cents < 1 ? 'less than 1 cent' : cents === 1 ? 'about 1 cent' : `about ${cents} cents`;
+    return {
+      ...s, ok, notOk: !ok,
+      note: minus ? 'Use 0 or more in each box.' : full && !ok ? "Type in your sales for the month to see what's left." : !ok ? 'Fill in all four numbers to see what\'s left. Use 0 if you don\'t have one.' : left < 0 ? "After your costs and your own pay, you're short" : "After your costs and your own pay, there's",
+      value: '$' + Math.abs(left).toLocaleString('en-US'),
+      hasTotal: ok && left >= 0 && n(s.pay) > 0,
+      total: `Add the $${Math.round(n(s.pay)).toLocaleString('en-US')} you pay yourself, and you make about $${(left + Math.round(n(s.pay))).toLocaleString('en-US')} a month in all.`,
+      after: left < 0 ? 'each month. More is going out than coming in.' : left === 0 ? "left each month. You're covering everything, with nothing extra." : cents > 99 ? "left each month. That's nearly every dollar you bring in, so check that all your costs are in there." : `left each month. That's ${share} of every dollar you bring in.`,
+      mail: mailTo('Help with my books', ['Hi Anthony,', '', 'My business is:', '', 'I need help with:', '', noPrivate])
     };
   }
 }
