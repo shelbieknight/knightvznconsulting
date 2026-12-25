@@ -1,5 +1,5 @@
 import "./site.css";
-import { analyticsOn, initAnalytics, saveChoice, trackEvent } from "../lib/analytics";
+import { analyticsOn, getChoice, initAnalytics, saveChoice, trackEvent } from "../lib/analytics";
 import { BooksCheck, LostLeads, Main, MiniAudit, RealPay } from "./logic";
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -10,11 +10,13 @@ const labelAnalytics = () => all("[data-analytics]").forEach((button) => {
   button.textContent = analyticsOn() ? "Opt out of analytics" : "Analytics is off. Turn it on";
 });
 labelAnalytics();
-["pageshow", "storage"].forEach((name) => window.addEventListener(name, labelAnalytics));
+["pageshow", "storage", "focus"].forEach((name) => window.addEventListener(name, labelAnalytics));
 const teamTitle = document.querySelector("[data-team-title]");
 if (teamTitle) {
-  if (analyticsOn()) saveChoice("denied");
-  const off = !analyticsOn();
+  // Save the choice even when the server's cookie already turned tracking off, so tabs that are already open hear about it
+  const on = analyticsOn();
+  saveChoice("denied");
+  const off = !on || getChoice() === "denied";
   teamTitle.textContent = off ? "You're set. This browser isn't counted." : "This browser is still being counted.";
   document.querySelector("[data-team-text]").textContent = off
     ? "Your visits to knightvzn.ai from this browser won't show up in Google Analytics or Clarity."

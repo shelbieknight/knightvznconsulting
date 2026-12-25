@@ -140,8 +140,7 @@ export const initAnalytics = () => {
     const off = Boolean((window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`]);
     if (loaded && off === analyticsOn()) saveChoice(off ? "granted" : "denied");
   };
-  window.addEventListener("pageshow", recheck);
-  window.addEventListener("storage", recheck);
+  ["pageshow", "storage", "focus"].forEach((name) => window.addEventListener(name, recheck));
 
   document.addEventListener("click", (event) => {
     const link = (event.target as Element | null)?.closest?.("a");
