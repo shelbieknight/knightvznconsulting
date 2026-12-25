@@ -215,8 +215,17 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 /* Homepage hero on computers: fills the first screen, bigger headline and photo */
 @media (min-width:1101px){
 .fx:has(>#top){overflow-x:clip}
-#top.hero{min-height:min(calc(100svh - 78px),780px);grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:0}
+#top.hero{min-height:min(calc(100svh - 184px),720px);grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:0}
 #top.hero h1.lock{font-size:clamp(45px,4.65vw,59px);line-height:1.06}
 #top.hero .htx{padding:64px 0}
 #top.hero .hfig{margin-left:-70px;margin-right:max(-130px,calc((1240px - 100vw)/2));padding-top:32px}
 }
+/* Trust bar: a quiet break between the hero and the numbers */
+.tbar{background:#0f1420;border-top:1px solid #2c364a;border-bottom:1px solid #2c364a;color:#f1f4f9}
+.tbar ul{list-style:none;max-width:1240px;margin:0 auto;padding:26px 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+.tbar li{padding:2px 24px;border-left:1px solid #2c364a;text-align:center}
+.tbar li:first-child{border-left:0}
+.tbar b{display:block;font-stretch:112%;font-weight:700;font-size:20px;line-height:1.25}
+.tbar span{display:block;margin-top:4px;font-size:16px;line-height:1.35;color:#c3cad8}
+@media (max-width:1000px){.tbar ul{grid-template-columns:1fr 1fr;gap:22px 0}.tbar li:nth-child(odd){border-left:0}}
+@media (max-width:640px){.tbar li{padding:2px 10px}.tbar b{font-size:18px}}
