@@ -1,9 +1,10 @@
-// Google Analytics 4. There is no cookie banner.
+// Google Analytics 4 and Microsoft Clarity. There is no cookie banner.
 // Europe and browsers sending Global Privacy Control: nothing loads unless the visitor turns it on.
 // Everywhere else: loads by default, with an opt-out button on the Privacy page.
-// Microsoft Clarity was removed on Dec 22, 2026.
+// Clarity came off Dec 22, 2026 and went back on Dec 25, 2026 at Shelbie's request. Forms and audit answers are masked in the HTML.
 
 const GA_ID = "G-P5KJYS00PY";
+const CLARITY_ID = "zwvcygnjx3";
 const STORAGE_KEY = "kv-cookie-choice";
 const LIVE_HOSTS = ["knightvzn.ai", "www.knightvzn.ai"];
 
@@ -12,6 +13,7 @@ export type CookieChoice = "granted" | "denied";
 type TrackingWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
+  clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
 };
 
 const w = window as unknown as TrackingWindow;
@@ -65,12 +67,19 @@ const load = () => {
     allow_ad_personalization_signals: false,
   });
   addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+
+  const clarity: TrackingWindow["clarity"] = (...args: unknown[]) => {
+    (clarity!.q = clarity!.q || []).push(args);
+  };
+  w.clarity = clarity;
+  w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  addScript(`https://www.clarity.ms/tag/${CLARITY_ID}`);
 };
 
-const clearTrackingCookies = (names = /^(_ga|_clck|_clsk)/) => {
+const clearTrackingCookies = () => {
   document.cookie.split(";").forEach((pair) => {
     const name = pair.split("=")[0].trim();
-    if (names.test(name)) {
+    if (/^(_ga|_clck|_clsk)/.test(name)) {
       const expired = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
       document.cookie = expired;
       document.cookie = `${expired}; domain=.knightvzn.ai`;
@@ -87,11 +96,17 @@ export const saveChoice = (choice: CookieChoice) => {
   }
   if (choice === "granted") {
     (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = false;
+    if (loaded) {
+      w.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+      w.clarity?.("start");
+    }
     load();
     return;
   }
   if (loaded) {
     (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
+    w.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+    w.clarity?.("stop");
   }
   clearTrackingCookies();
 };
@@ -99,6 +114,7 @@ export const saveChoice = (choice: CookieChoice) => {
 export const trackEvent = (name: string, params: Record<string, string> = {}) => {
   if (!loaded || !analyticsOn()) return;
   w.gtag?.("event", name, params);
+  w.clarity?.("event", name);
 };
 
 let sessionChoice: CookieChoice | null = null;
@@ -108,7 +124,6 @@ export const analyticsOn = () => {
 };
 
 export const initAnalytics = () => {
-  clearTrackingCookies(/^(_clck|_clsk)/);
   if (analyticsOn()) load();
 
   document.addEventListener("click", (event) => {
