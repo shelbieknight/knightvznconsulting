@@ -49,6 +49,9 @@ const visit = (() => {
   }
 })();
 
+// Someone whose visit started on Anthony's links page is his lead
+const fromAnthony = /^\/anthony(\.html|\/)?$/i.test(visit.landing);
+
 // Tell Calendly which page and source a booking came from
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="https://calendly.com"]');
@@ -57,6 +60,7 @@ document.addEventListener("click", (event) => {
   url.searchParams.set("utm_source", visit.source.toLowerCase().replace(/\W+/g, "-"));
   url.searchParams.set("utm_medium", "website");
   url.searchParams.set("utm_content", window.location.pathname.replace(/\W+/g, "") || "home");
+  if (fromAnthony) url.searchParams.set("utm_campaign", "anthony");
   link.href = url.href;
 }, true);
 
@@ -267,6 +271,16 @@ const loadText = async (box) => {
   }));
 };
 
+// A note in the lead email: what to talk about first, and whether to ask about their books
+const fitNote = () => {
+  const { leakTitle } = logic.renderVals();
+  const leak = /^Your biggest leak/.test(leakTitle) ? leakTitle.split(": ")[1] : "";
+  const start = leak ? `Start with ${leak} (Shelbie).` : "No clear leak in their answers. Ask what they need.";
+  // Question 8 is "Can you see your key numbers without building a report by hand?" 0 means yes.
+  const books = logic.state.a[7] !== 0;
+  return books ? `${start} Also ask about their books (Anthony). They didn't say yes when asked if they can see their key numbers.` : start;
+};
+
 // ---- Forms: send to Shelbie's inbox through Web3Forms
 all("form[data-form]").forEach((form) => {
   form.addEventListener("submit", async (event) => {
@@ -290,12 +304,15 @@ all("form[data-form]").forEach((form) => {
     data.append("came_from", visit.source);
     if (visit.campaign) data.append("campaign", visit.campaign);
     if (visit.landing) data.append("first_page", visit.landing);
+    if (fromAnthony) data.append("lead_from", "Anthony's page");
     if (page === "MiniAudit") {
       const { overall, leakTitle } = logic.renderVals();
+      data.append("start_with", fitNote());
       data.set("subject", `Mini audit: ${overall}${overall === "N/A" ? "" : " out of 100"}, ${cameFrom}. ${leakTitle}`);
     } else if (form.dataset.form !== "team_application") {
       data.set("subject", `${data.get("subject")}, ${cameFrom}`);
     }
+    if (fromAnthony) data.set("subject", `Anthony's lead. ${data.get("subject")}`);
     error.hidden = true;
     button.disabled = true;
     button.textContent = "Sending...";
