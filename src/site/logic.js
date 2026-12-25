@@ -169,11 +169,11 @@ export class BooksCheck extends DCLogic {
       ...s, asking: !done, done, togo: left === 1 ? '1 question to go.' : `${left} questions to go.`,
       title: close ? "You're close" : titles[last] || '',
       body: close ? "You're up to date, but the books may not match the bank yet. That check is what makes the numbers safe to use." : bodies[last] || '',
-      buyer: last === 0 && match === 0 && mix === 0
-        ? "You'd have finished books to show them. Even if you never sell, that's a strong place to be."
+      ready: last === 0 && match === 0 && mix === 0
+        ? "You'd have finished books to hand your tax preparer. They're also what a buyer would ask to see, if you ever sell."
         : last === 0
-          ? "You'd have books to show, but they'd likely have questions. Fix the steps below before anyone asks."
-          : "You wouldn't have finished books to show them yet. Even if you never sell, getting there tells you what your business really makes.",
+          ? "You'd have books to hand over, but your tax preparer may come back with questions. The steps below will help."
+          : "You'd be handing over unfinished books, or racing to finish them. Starting now gives you more room.",
       first: steps[0], next: steps[1] || '', hasNext: steps.length > 1,
       mail: done ? mailTo('Help with my books', ['Hi Anthony,', '', 'My business is:', '', 'I took the books checkup. My answers:', ...keys.map(k => `${ask[k]}: ${pick(k)}`), '', noPrivate]) : ''
     };
