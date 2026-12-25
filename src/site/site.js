@@ -11,6 +11,15 @@ const labelAnalytics = () => all("[data-analytics]").forEach((button) => {
 });
 labelAnalytics();
 ["pageshow", "storage"].forEach((name) => window.addEventListener(name, labelAnalytics));
+const teamTitle = document.querySelector("[data-team-title]");
+if (teamTitle) {
+  if (analyticsOn()) saveChoice("denied");
+  const off = !analyticsOn();
+  teamTitle.textContent = off ? "You're set. This browser isn't counted." : "This browser is still being counted.";
+  document.querySelector("[data-team-text]").textContent = off
+    ? "Your visits to knightvzn.ai from this browser won't show up in Google Analytics or Clarity."
+    : "Your browser is blocking saved settings. Try a regular window instead of a private one.";
+}
 all("[data-analytics]").forEach((button) => button.addEventListener("click", () => {
   saveChoice(analyticsOn() ? "denied" : "granted");
   labelAnalytics();
