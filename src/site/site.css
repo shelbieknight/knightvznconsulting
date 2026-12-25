@@ -60,6 +60,14 @@ button[disabled] { opacity: .7; cursor: default; }
 .links .lh { margin: 14px 0 -2px; font-size: 19px; line-height: 1.2; font-weight: 700; color: #f1f4f9; }
 .bt + .bt { margin-top: 26px; padding-top: 24px; border-top: 1px solid #2c364a; }
 .lpi { display: flex; align-items: center; justify-content: center; background: #211c3d; border: 1px solid #7d6cf2; box-sizing: border-box; font: 700 44px Archivo, sans-serif; color: #f1f4f9; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* New tools: on computers, the answer stays in view next to the questions */
+.rbox { scroll-margin-top: 16px; }
+@media (min-width: 921px) { .rbox { position: sticky; top: 24px; } }
+.rs .top { flex-wrap: wrap; }
+.rs .top > div { flex: 1 1 0; }
+/* Very small phones: fit the longest answers in the drop-downs */
+@media (max-width: 359px) { select { font-size: 16px !important; padding-left: 12px !important; padding-right: 38px !important; } }
 /* Short phones: keep the main button on the first screen (pages without a photo yet) */
 @media (max-width: 700px) and (max-height: 700px) {
 .links:has(> .lpi) { padding-top: 20px; }

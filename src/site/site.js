@@ -10,6 +10,7 @@ const labelAnalytics = () => all("[data-analytics]").forEach((button) => {
   button.textContent = analyticsOn() ? "Opt out of analytics" : "Analytics is off. Turn it on";
 });
 labelAnalytics();
+["pageshow", "storage"].forEach((name) => window.addEventListener(name, labelAnalytics));
 all("[data-analytics]").forEach((button) => button.addEventListener("click", () => {
   saveChoice(analyticsOn() ? "denied" : "granted");
   labelAnalytics();
@@ -36,7 +37,7 @@ const findSource = () => {
     landing: window.location.pathname,
   };
 };
-const visit = (() => {
+let visit = (() => {
   if (!analyticsOn()) return { source: "Not shared", campaign: "", landing: "" };
   try {
     const saved = JSON.parse(sessionStorage.getItem("visit"));
@@ -147,10 +148,10 @@ document.addEventListener("click", (event) => {
 
 // ---- How far people get in each free tool. Counts steps only, never answers, and each step once per visit to the page
 const counted = new Set();
-const step = (name) => {
+const step = (name, params) => {
   if (counted.has(name)) return;
   counted.add(name);
-  trackEvent(name);
+  trackEvent(name, params);
 };
 // Forms: when someone starts typing, and how many boxes they fill in
 all("form[data-form]").forEach((form) => {
@@ -193,7 +194,6 @@ if (Logic) {
       const text = String(read(values, node.dataset.t) ?? "");
       if (node.textContent !== text) node.textContent = text;
     });
-    if (values.mail) all("[data-mail]").forEach((link) => { link.href = values.mail; });
     all("[data-w]").forEach((node) => { node.style.width = read(values, node.dataset.w); });
     all("[data-if]").forEach((node) => {
       const key = node.dataset.if;
@@ -232,31 +232,64 @@ if (Logic) {
     }
     if (node.dataset.act === "back") document.querySelector('[data-act="options"]').focus();
     if (page === "MiniAudit") keep(false);
+    if (page === "MiniAudit" && before === 0 && logic.state.a.length === 1) step("mini_audit_start");
     if (page === "MiniAudit" && logic.state.a.length > before) step(`mini_audit_q${logic.state.a.length}`);
-    if (page === "MiniAudit" && before === 0 && logic.state.a.length === 1) trackEvent("mini_audit_start");
     if (page === "MiniAudit" && node.dataset.act === "options" && logic.state.a.length === logic.renderVals().total) {
-      trackEvent("mini_audit_complete");
+      step("mini_audit_complete");
       window.scrollTo(0, 0);
     }
   });
   const toolName = { LostLeads: "lost_leads", BooksCheck: "books_checkup", RealPay: "real_make" }[page];
   const touched = new Set();
-  all("[data-mail]").forEach((link) => link.addEventListener("click", () => step(`${toolName}_email_click`)));
+  // The answers go into the email only when someone taps the button, so tracking tools never see them in the link
+  all("[data-mail]").forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    step(`${toolName}_email_click`);
+    window.location.href = logic.renderVals().mail;
+  }));
+  // Bring the checkup result into view the first time it appears, unless its title is already on screen.
+  // Where the result and the last question don't fit on one screen, keyboard users stay on the box they're still choosing in.
+  let shown = false;
+  let keys = false;
+  document.addEventListener("keydown", () => { keys = true; });
+  document.addEventListener("pointerdown", () => { keys = false; });
+  const showResult = () => {
+    if (shown || !logic.renderVals().done) return;
+    shown = true;
+    const box = document.querySelector(".rbox");
+    const { top } = box.querySelector("[data-t=title]").getBoundingClientRect();
+    if ((keys && (window.innerWidth <= 920 || box.offsetHeight + 16 > window.innerHeight)) || (top > 0 && top < window.innerHeight - 160)) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => box.scrollIntoView({ behavior: calm ? "auto" : "smooth" }), 150);
+  };
+  // Calculators: tell screen readers the result once typing stops, not at every key
+  const say = document.querySelector("[data-say]");
+  let quiet = 0;
+  const speak = () => {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => { say.textContent = all("[data-t], [data-read]").filter((node) => node.offsetParent).map((node) => node.textContent).join(" "); }, 1000);
+  };
   all("[data-in]").forEach((input) => {
     input.addEventListener("change", () => {
       if (!input.value) return;
       touched.add(input.dataset.in);
       step(`${toolName}_q${touched.size}`);
-      if (touched.size === all("[data-in]").length) step(`${toolName}_complete`);
+      if (touched.size === all("[data-in]").length && all("[data-in]").every((box) => box.value)) step(`${toolName}_complete`);
+      if (page === "BooksCheck") showResult();
     });
     // Select the example number, so typing replaces it
     let fresh = false;
     input.addEventListener("focus", () => { fresh = true; input.select?.(); });
     input.addEventListener("click", () => { if (fresh) input.select?.(); fresh = false; });
     input.addEventListener("keydown", () => { fresh = false; });
-    input.addEventListener("input", () => logic.setState({ [input.dataset.in]: input.value }));
+    input.addEventListener("input", () => { logic.setState({ [input.dataset.in]: input.value }); if (say) speak(); });
+  });
+  // Browsers can put typed answers back when someone returns to the page, so read the boxes now and again once it's ready
+  const readBoxes = () => all("[data-in]").forEach((input) => {
     if (input.value !== logic.state[input.dataset.in]) logic.setState({ [input.dataset.in]: input.value });
   });
+  readBoxes();
+  window.addEventListener("pageshow", readBoxes);
 }
 
 // ---- What the visitor's answers looked like, for the email and the download
@@ -307,7 +340,9 @@ const loadText = async (box) => {
 const fitNote = () => {
   const { leakTitle } = logic.renderVals();
   const leak = /^Your biggest leak/.test(leakTitle) ? leakTitle.split(": ")[1] : "";
-  const start = leak ? `Start with ${leak} (Shelbie).` : "No clear leak in their answers. Ask what they need.";
+  const start = leak ? `Start with ${leak} (Shelbie).`
+    : logic.state.a.includes(3) ? 'No leak shows yet because they picked "Not sure". Start with those answers (Shelbie).'
+    : "No clear leak in their answers. Ask what they need (Shelbie).";
   // Question 8 asks if they can see sales, leads and what they really made. 0 means yes.
   const numbers = logic.state.a[7] !== 0;
   return numbers ? `${start} They didn't say yes to seeing their key numbers. Ask which ones: sales, leads or marketing means a dashboard. What they really made means books (Anthony), so ask who does them now.` : start;
@@ -322,6 +357,8 @@ all("form[data-form]").forEach((form) => {
     const error = form.querySelector("[data-error]");
     const label = button.textContent;
     const data = new FormData(form);
+    if (!analyticsOn()) visit = { source: "Not shared", campaign: "", landing: "" };
+    const anthonys = fromAnthony && analyticsOn();
     all("[data-url]", form).forEach(({ name, value }) => {
       const address = value.trim();
       data.set(name, /^[a-z]+:\/\//i.test(address) ? address : `https://${address}`);
@@ -329,14 +366,19 @@ all("form[data-form]").forEach((form) => {
     if (page === "MiniAudit") data.append("results", resultsText());
     if (page === "LostLeads") {
       const { leads, buy, sale } = logic.state;
-      data.append("numbers", `${leads} leads a month, ${buy} buy, $${sale} a sale. Estimate: ${logic.renderVals().value} a year.`);
+      const { ok, value } = logic.renderVals();
+      const example = leads === "100" && buy === "20" && sale === "200";
+      const same = [leads === "100" && "leads", buy === "20" && "buyers", sale === "200" && "sale price"].filter(Boolean);
+      const check = same.length ? ` Still our example number: ${same.join(" and ")}. Ask for the real one.` : "";
+      data.append("numbers", example ? "They left the example numbers in, so ask for their real ones."
+        : `${leads || "?"} leads a month, ${buy || "?"} buy, $${sale || "?"} a sale. ${ok ? `Winning back 5 of every 100 lost leads: about ${value} a year.` : "No estimate shown. Check these numbers with them."}${check}`);
     }
     if (form.dataset.form === "ai_at_home") data.set("tips", data.get("tips") ? "Yes, send tips and offers" : "NO, do not add to any list");
     const cameFrom = { "Not shared": "source not shared", "Direct or unknown": "came direct or unknown" }[visit.source] || `from ${visit.source}`;
     data.append("came_from", visit.source);
     if (visit.campaign) data.append("campaign", visit.campaign);
     if (visit.landing) data.append("first_page", visit.landing);
-    if (fromAnthony) data.append("lead_from", "Anthony's page");
+    if (anthonys) data.append("lead_from", "Anthony's page or tools");
     if (page === "MiniAudit") {
       const { overall, leakTitle } = logic.renderVals();
       data.append("start_with", fitNote());
@@ -344,7 +386,7 @@ all("form[data-form]").forEach((form) => {
     } else if (form.dataset.form !== "team_application") {
       data.set("subject", `${data.get("subject")}, ${cameFrom}`);
     }
-    if (fromAnthony) data.set("subject", `Anthony's lead. ${data.get("subject")}`);
+    if (anthonys) data.set("subject", `Anthony's lead. ${data.get("subject")}`);
     error.hidden = true;
     button.disabled = true;
     button.textContent = "Sending...";
@@ -354,8 +396,8 @@ all("form[data-form]").forEach((form) => {
       if (!response.ok || !result.success) throw new Error("Form was not accepted");
       // Team applications and the home bundle get their own events, so they don't count as sales leads
       if (form.dataset.form === "team_application") trackEvent("team_application");
-      else if (form.dataset.form === "ai_at_home") trackEvent("home_bundle_request");
-      else trackEvent("generate_lead", { form_name: form.dataset.form });
+      else if (form.dataset.form === "ai_at_home") step("home_bundle_request");
+      else step("generate_lead", { form_name: form.dataset.form });
       form.reset();
       if (page === "MiniAudit") keep(true);
       if (form.dataset.form === "ai_at_home") { try { sessionStorage.setItem("kv-home-bundle", "1"); } catch { /* the tools still show now */ } }

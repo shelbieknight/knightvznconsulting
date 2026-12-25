@@ -42,23 +42,24 @@
 </div>
 </header>
 <main id="main" tabindex="-1" style="outline: none">
+<p class="vh" role="status" data-say data-clarity-mask="true"></p>
 <section class="fx" style="color: #f1f4f9">
 <div style="max-width: 1240px; margin: 0 auto; padding: 76px 24px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 56px; align-items: center">
 <div>
 <h1><span>How much are your</span> <span class="gtx">lost leads worth?</span></h1>
 <p style="margin: 22px 0 46px; font-size: 19px; color: #c3cad8; max-width: 36em">Type in three numbers. A best guess is fine.</p>
-<div style="display: flex; flex-direction: column; gap: 26px">
+<div data-clarity-mask="true" style="display: flex; flex-direction: column; gap: 26px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 19px">New leads in a month<input type="number" min="0" inputmode="numeric" value="100" data-in="leads" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 28px; font-weight: 600"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 19px">How many of those leads buy? Use a number, not a percent.<input type="number" min="0" inputmode="numeric" value="20" data-in="buy" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 28px; font-weight: 600"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 19px">What is one sale worth, in dollars?<input type="number" min="0" inputmode="numeric" value="200" data-in="sale" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 28px; font-weight: 600"></label>
 </div>
 </div>
-<div data-clarity-mask="true" aria-live="polite" style="border-radius: 0; box-shadow: 0 0 0 1px rgba(125,108,242,.4), 0 18px 50px rgba(40,60,180,.16); background: #141b2b; color: #f1f4f9; padding: clamp(26px, 3.4vw, 44px)">
+<div data-clarity-mask="true" style="border-radius: 0; box-shadow: 0 0 0 1px rgba(125,108,242,.4), 0 18px 50px rgba(40,60,180,.16); background: #141b2b; color: #f1f4f9; padding: clamp(26px, 3.4vw, 44px)">
 <p style="margin: 0; font-size: 19px"><span data-t="note">80 leads a month don't buy. If you won back 5 out of every 100, that would be about</span></p>
 <div data-if="ok">
-<p style="margin: 12px 0 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: clamp(44px, 6vw, 84px); overflow-wrap: anywhere; line-height: 1; letter-spacing: -.03em; font-weight: 700; color: #b3a4ff"><span data-t="value">$9,600</span></p>
-<p style="margin: 10px 0 28px; color: #c3cad8">more in sales each year. This is an estimate, not a promise.</p>
+<p style="margin: 12px 0 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: max(min(11.8vw, 44px), min(6vw, 84px)); overflow-wrap: anywhere; line-height: 1; letter-spacing: -.03em; font-weight: 700; color: #b3a4ff"><span data-t="value">$9,600</span></p>
+<p data-read style="margin: 10px 0 28px; color: #c3cad8">more in sales each year. This is an estimate, not a promise.</p>
 </div>
 <div style="height: 20px"></div>
 <a href="/free-audit" class="kb">Find out where they're going</a>

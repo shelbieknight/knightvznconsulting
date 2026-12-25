@@ -32,7 +32,7 @@ const needsOptIn = () => {
   if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return true;
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    return /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/)/.test(zone);
+    return /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Fa(e)?roe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/)/.test(zone);
   } catch {
     return true;
   }
@@ -125,6 +125,17 @@ export const analyticsOn = () => {
 
 export const initAnalytics = () => {
   if (analyticsOn()) load();
+
+  // A choice made in another tab, or before tapping Back, applies here too
+  const recheck = () => {
+    const saved = getChoice();
+    if (!saved) return;
+    sessionChoice = saved;
+    const off = Boolean((window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`]);
+    if (loaded && off !== (saved === "denied")) saveChoice(saved);
+  };
+  window.addEventListener("pageshow", recheck);
+  window.addEventListener("storage", recheck);
 
   document.addEventListener("click", (event) => {
     const link = (event.target as Element | null)?.closest?.("a");
