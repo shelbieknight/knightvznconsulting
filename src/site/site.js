@@ -278,9 +278,9 @@ const fitNote = () => {
   const { leakTitle } = logic.renderVals();
   const leak = /^Your biggest leak/.test(leakTitle) ? leakTitle.split(": ")[1] : "";
   const start = leak ? `Start with ${leak} (Shelbie).` : "No clear leak in their answers. Ask what they need.";
-  // Question 8 is "Can you see your key numbers without building a report by hand?" 0 means yes.
-  const books = logic.state.a[7] !== 0;
-  return books ? `${start} Also ask about their books (Anthony). They didn't say yes when asked if they can see their key numbers.` : start;
+  // Question 8 asks if they can see sales, leads and what they really made. 0 means yes.
+  const numbers = logic.state.a[7] !== 0;
+  return numbers ? `${start} They didn't say yes to seeing their key numbers. Ask which ones: sales, leads or marketing means a dashboard. What they really made means books (Anthony).` : start;
 };
 
 // ---- Forms: send to Shelbie's inbox through Web3Forms

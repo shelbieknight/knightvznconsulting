@@ -41,7 +41,7 @@ export class MiniAudit extends DCLogic {
       ['Does every new lead hear back within one business day?', 'Set up an automatic reply that goes out right away and tells people what happens next.'],
       ['When a lead goes quiet, do you follow up more than once?', 'Write three short follow-up messages and send them over two weeks.'],
       ['Could the work keep moving if you took a week off?', 'Write down the steps for the one task that only you know how to do.'],
-      ['Can you see your key numbers without building a report by hand?', 'Choose three numbers that matter and put them on one page you check every Monday.'],
+      ['Can you quickly see your key numbers, like sales, leads and what you really made last month?', 'Put three numbers on one page you check every Monday: sales, new leads, and what was left after costs and your own pay.'],
       ['Have past customers heard from you in the last 30 days?', 'Send past customers one helpful email this week, and invite them to come back.'],
       ['Is there a clear next thing for customers to buy, renew or book?', 'Decide what customers should do next, and tell them within a week of their purchase.']
     ];
