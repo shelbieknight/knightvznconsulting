@@ -145,6 +145,26 @@ document.addEventListener("click", (event) => {
   if (event.target.closest('a[href="/#cost"]')) document.getElementById("cost")?.setAttribute("open", "");
 });
 
+// ---- How far people get in each free tool. Counts steps only, never answers, and each step once per visit to the page
+const counted = new Set();
+const step = (name) => {
+  if (counted.has(name)) return;
+  counted.add(name);
+  trackEvent(name);
+};
+// Forms: when someone starts typing, and how many boxes they fill in
+all("form[data-form]").forEach((form) => {
+  const name = `${form.dataset.form}_form`;
+  const filled = new Set();
+  form.addEventListener("input", () => step(`${name}_start`));
+  form.addEventListener("change", (event) => {
+    const field = event.target;
+    if (!field.name || field.name === "botcheck" || field.type === "checkbox" || !field.value.trim()) return;
+    filled.add(field.name);
+    step(`${name}_field_${filled.size}`);
+  });
+});
+
 // ---- Interactive pages: fill the page from the logic each time something changes
 const page = document.querySelector("[data-page]")?.dataset.page;
 const Logic = { Main, MiniAudit, LostLeads, BooksCheck, RealPay }[page];
@@ -212,13 +232,23 @@ if (Logic) {
     }
     if (node.dataset.act === "back") document.querySelector('[data-act="options"]').focus();
     if (page === "MiniAudit") keep(false);
+    if (page === "MiniAudit" && logic.state.a.length > before) step(`mini_audit_q${logic.state.a.length}`);
     if (page === "MiniAudit" && before === 0 && logic.state.a.length === 1) trackEvent("mini_audit_start");
     if (page === "MiniAudit" && node.dataset.act === "options" && logic.state.a.length === logic.renderVals().total) {
       trackEvent("mini_audit_complete");
       window.scrollTo(0, 0);
     }
   });
+  const toolName = { LostLeads: "lost_leads", BooksCheck: "books_checkup", RealPay: "real_make" }[page];
+  const touched = new Set();
+  all("[data-mail]").forEach((link) => link.addEventListener("click", () => step(`${toolName}_email_click`)));
   all("[data-in]").forEach((input) => {
+    input.addEventListener("change", () => {
+      if (!input.value) return;
+      touched.add(input.dataset.in);
+      step(`${toolName}_q${touched.size}`);
+      if (touched.size === all("[data-in]").length) step(`${toolName}_complete`);
+    });
     // Select the example number, so typing replaces it
     let fresh = false;
     input.addEventListener("focus", () => { fresh = true; input.select?.(); });
@@ -280,7 +310,7 @@ const fitNote = () => {
   const start = leak ? `Start with ${leak} (Shelbie).` : "No clear leak in their answers. Ask what they need.";
   // Question 8 asks if they can see sales, leads and what they really made. 0 means yes.
   const numbers = logic.state.a[7] !== 0;
-  return numbers ? `${start} They didn't say yes to seeing their key numbers. Ask which ones: sales, leads or marketing means a dashboard. What they really made means books (Anthony).` : start;
+  return numbers ? `${start} They didn't say yes to seeing their key numbers. Ask which ones: sales, leads or marketing means a dashboard. What they really made means books (Anthony), so ask who does them now.` : start;
 };
 
 // ---- Forms: send to Shelbie's inbox through Web3Forms
