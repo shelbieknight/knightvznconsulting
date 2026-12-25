@@ -252,7 +252,7 @@ document.getElementById("dl-results")?.addEventListener("click", (event) => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 
-// ---- AI task finder and home bundle: the text to copy is fetched once the form is sent
+// ---- AI team builder and home bundle: the text to copy is fetched once the form is sent
 const loadText = async (box) => {
   await Promise.all(all("[data-load]", box).map(async (pre) => {
     try {
