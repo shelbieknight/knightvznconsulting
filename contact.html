@@ -52,7 +52,7 @@
 <div style="border-radius: 0; box-shadow: 0 0 0 1px rgba(125,108,242,.4), 0 18px 50px rgba(40,60,180,.16); background: #080b12; padding: clamp(24px, 3vw, 40px)">
 <div data-if="notSent">
 <h2 style="margin: 0 0 20px; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 26px; line-height: 1.2; font-weight: 600">Send me a message</h2>
-<form data-form="contact_message" action="https://api.web3forms.com/submit" method="post" style="display: flex; flex-direction: column; gap: 18px">
+<form data-clarity-mask="true" data-form="contact_message" action="https://api.web3forms.com/submit" method="post" style="display: flex; flex-direction: column; gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">First name<input name="name" type="text" required="required" autocomplete="given-name" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Email<input name="email" type="email" required="required" autocomplete="email" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Your message<textarea name="message" rows="5" required="required" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0; font: inherit"></textarea></label>
