@@ -194,6 +194,18 @@ const kept = () => {
 const showSent = (sent) => {
   all('[data-if="sent"]').forEach((el) => { el.hidden = !sent; });
   all('[data-if="notSent"]').forEach((el) => { el.hidden = sent; });
+  gate();
+};
+
+// Mini audit: the score and the leak show right away. The first fix and the four area scores show after the email.
+// Nothing is held back when there's no fix to show, or when the form can't be sent.
+let formDown = false;
+const gate = () => {
+  if (page !== "MiniAudit") return;
+  const sent = !document.querySelector('[data-if="sent"]').hidden;
+  const locked = logic.renderVals().hasFix && !sent && !formDown;
+  all("[data-lock]").forEach((el) => { el.hidden = locked; });
+  all("[data-gate]").forEach((el) => { el.hidden = (el.dataset.gate === "on") !== locked; });
 };
 
 if (Logic) {
@@ -211,6 +223,7 @@ if (Logic) {
       if (key !== "sent" && key !== "notSent") node.hidden = !values[key];
     });
     all('[data-act="people"]').forEach((node) => node.setAttribute("aria-pressed", String(values.people[node.dataset.i].on)));
+    gate();
   };
   logic.onChange = draw;
   if (page === "BooksCheck" || page === "RealPay") draw();
@@ -366,7 +379,7 @@ all("form[data-form]").forEach((form) => {
     const button = form.querySelector('[type="submit"]');
     if (button.disabled) return;
     const error = form.querySelector("[data-error]");
-    const label = button.textContent;
+    const label = button.innerHTML;
     const data = new FormData(form);
     if (!analyticsOn()) visit = { source: "Not shared", campaign: "", landing: "" };
     const anthonys = fromAnthony && analyticsOn();
@@ -413,18 +426,22 @@ all("form[data-form]").forEach((form) => {
       if (page === "MiniAudit") keep(true);
       if (form.dataset.form === "ai_at_home") { try { sessionStorage.setItem("kv-home-bundle", "1"); } catch { /* the tools still show now */ } }
       const before = form.closest('[data-if="notSent"]');
-      const after = before.parentElement.querySelector('[data-if="sent"]');
+      const after = before.parentElement.querySelector('[data-if="sent"]') || document.querySelector('[data-if="sent"]');
       await loadText(after);
       before.hidden = true;
       after.hidden = false;
-      const heading = after.querySelector("h2, h3");
+      gate();
+      if (page === "MiniAudit") window.scrollTo(0, 0);
+      const heading = page === "MiniAudit" ? document.getElementById("leak") : after.querySelector("h2, h3");
       heading.tabIndex = -1;
       heading.focus();
     } catch {
       error.hidden = false;
+      formDown = true;
     } finally {
       button.disabled = false;
-      button.textContent = label;
+      button.innerHTML = label;
+      gate();
       if (!error.hidden) button.focus();
     }
   });
