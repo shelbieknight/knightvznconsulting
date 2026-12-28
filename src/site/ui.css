@@ -227,3 +227,16 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 .nxt .go2{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .nxt .tl{color:#f1f4f9;font-weight:600;text-underline-offset:6px;text-decoration-color:#8b7cf8;padding:10px 0}
 @media (max-width:800px){.nxt .in{padding:52px 24px 56px}.nxt ol{grid-template-columns:1fr;gap:24px;margin:28px 0 26px}.nxt .ld{font-size:18px}}
+/* Mini audit: for people who'd rather book a call than answer the questions */
+.tlk{background:#141b2b}
+.tlk .in{max-width:1080px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.tlk .in>div>p:not(.hd){margin:16px 0 28px;font-size:19px;line-height:1.55;color:#c3cad8;max-width:32em}
+.agd{border:1px solid #7d6cf2;background:#0b0f19;box-shadow:0 18px 50px rgba(40,60,180,.22);padding:24px 28px}
+.agd .hd{margin:0;display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #2c364a;font-size:18px}
+.agd .hd strong{font-stretch:112%}.agd .hd span{color:#b3a4ff}
+.agd ol{list-style:none;margin:0;padding:0}
+.agd li{display:flex;align-items:center;gap:16px;padding:16px 0 0}
+.agd li span{flex:none;width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(105deg,#7c3aed,#4f55e6 52%,#0a74cc);color:#fff;font-weight:700}
+.agd li p{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+.qfree span{display:block}
+@media (max-width:700px){.tlk .in{grid-template-columns:1fr;padding:48px 24px 56px;gap:36px}.tlk .in>div>p:not(.hd){font-size:18px}.agd{padding:20px 20px 22px}}
