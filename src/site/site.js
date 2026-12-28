@@ -205,6 +205,9 @@ const gate = () => {
   const sent = !document.querySelector('[data-if="sent"]').hidden;
   const locked = logic.renderVals().hasFix && !sent && !formDown;
   all("[data-lock]").forEach((el) => { el.hidden = locked; });
+  // What comes next only shows once they have a score and can see all of it
+  const { done, overall } = logic.renderVals();
+  all("[data-after]").forEach((el) => { el.hidden = locked || !done || overall === "N/A"; });
   all("[data-gate]").forEach((el) => { el.hidden = (el.dataset.gate === "on") !== locked; });
 };
 
@@ -362,8 +365,7 @@ const loadText = async (box) => {
 
 // A note in the lead email: what to talk about first, and whether to ask about their books
 const fitNote = () => {
-  const { leakTitle } = logic.renderVals();
-  const leak = /^Your biggest leak/.test(leakTitle) ? leakTitle.split(": ")[1] : "";
+  const leak = logic.renderVals().leakName;
   const start = leak ? `Start with ${leak} (Shelbie).`
     : logic.state.a.includes(3) ? 'No leak shows yet because they picked "Not sure". Start with those answers (Shelbie).'
     : "No clear leak in their answers. Ask what they need (Shelbie).";

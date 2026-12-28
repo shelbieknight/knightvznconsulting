@@ -216,3 +216,14 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 .ask-mail .why{margin:0 0 20px;color:#c3cad8}
 .ask-mail [data-gate="off"]:not(span){margin-top:30px;padding-top:26px;border-top:1px solid #2c364a}
 .rs #leak:focus{outline:none}
+/* Mini audit: what a call and the full audit add */
+.nxt{background:#141b2b}
+.nxt .in{max-width:1080px;margin:0 auto;padding:72px 24px 80px}
+.nxt .ld{margin:16px 0 0;font-size:19px;line-height:1.55;color:#c3cad8;max-width:38em}
+.nxt ol{list-style:none;margin:36px 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.nxt li{border-top:2px solid #7d6cf2;padding-top:18px}
+.nxt h3{margin:0 0 8px;font-stretch:112%;font-weight:700;font-size:21px;line-height:1.25}
+.nxt li p{margin:0;color:#c3cad8}
+.nxt .go2{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.nxt .tl{color:#f1f4f9;font-weight:600;text-underline-offset:6px;text-decoration-color:#8b7cf8;padding:10px 0}
+@media (max-width:800px){.nxt .in{padding:52px 24px 56px}.nxt ol{grid-template-columns:1fr;gap:24px;margin:28px 0 26px}.nxt .ld{font-size:18px}}

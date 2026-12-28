@@ -36,20 +36,20 @@ export class MiniAudit extends DCLogic {
     const qs = [
       ["Can a stranger tell what you sell within five seconds of seeing your homepage?", "Rewrite the top of your homepage. Say what you sell, who it's for, and give people one button to click."],
       ['Do you know where your last ten customers came from?', 'Ask every new customer how they found you, and keep the answers in one place.'],
-      ['Does at least one source bring you new people every month?', 'Pick one way people already find you and work on it every week for the next 30 days.'],
-      ['Can people buy, book or ask for a price without hunting for it?', 'Put one clear button on every page that lets people buy, book or ask for a price.'],
-      ['Does every new lead hear back within one business day?', 'Set up an automatic reply that goes out right away and tells people what happens next.'],
-      ['When a lead goes quiet, do you follow up more than once?', 'Write three short follow-up messages and send them over two weeks.'],
+      ['Does at least one thing, like referrals, Google or social media, bring you new people every month?', 'Pick one way people already find you. Do one thing this week to get more from it, then keep going for 30 days.'],
+      ['Can people buy, book or ask for a price without hunting for it?', 'Start with your homepage. Put one clear button at the top so people can buy, book or ask for a price. If someone else runs your site, send them this.'],
+      ['Does every new lead hear back within one business day?', 'Set up an automatic reply that goes out right away. Then pick one person to call or write back by the next business day.'],
+      ['When a lead goes quiet, do you follow up more than once?', 'Write three short follow-up messages this week. Send them over two weeks to any lead that goes quiet.'],
       ['Could the work keep moving if you took a week off?', 'Write down the steps for the one task that only you know how to do.'],
-      ['Can you quickly see your key numbers, like sales, leads and what you really made last month?', 'Put three numbers on one page you check every Monday: sales, new leads, and what was left after costs and your own pay.'],
-      ['Have past customers heard from you in the last 30 days?', 'Send past customers one helpful email this week, and invite them to come back.'],
-      ['Is there a clear next thing for customers to buy, renew or book?', 'Decide what customers should do next, and tell them within a week of their purchase.']
+      ['Can you quickly see your key numbers, like sales, leads and what you really made last month?', 'Put three numbers on one page. Check sales and new leads every Monday. Once a month, add what was left after costs and your own pay.'],
+      ['Do you check in with past customers regularly?', 'Send past customers one helpful email this week, and invite them to come back.'],
+      ['Is there a clear next thing for customers to buy, renew or book?', 'Decide what customers should do next, and tell them within a week of making the sale or finishing the job.']
     ];
     const leaks = [
-      "The right people may not be finding you, or it's hard to tell what's working. Fixing this can bring you more leads to follow up with.",
-      'People are interested, but some may slip away before they buy. This is often the quickest one to fix, because the leads are already yours.',
-      "Some of your work may depend on you, on tasks done by hand, or on numbers you can't easily see. That makes it hard to take on more customers.",
-      'You work hard to win customers, but some may drift away. People who already bought from you are a good place to start.'
+      "The right people may not be finding you, or you can't tell what's bringing them in. Start here, so you have more leads to work with.",
+      "People are interested, but some may be slipping away before they buy. It's a good place to start, because these people already reached out to you.",
+      "Too much may be running through you, or getting done by hand. It's hard to take on more customers that way.",
+      'You work hard to get customers, and some may be drifting off. Start with the people who already bought from you. They know you.'
     ];
     const pts = [2, 1, 0, null];
     const from = [0, 3, 6, 8, 10];
@@ -67,7 +67,9 @@ export class MiniAudit extends DCLogic {
     const overall = known.length ? Math.round(known.reduce((s, r) => s + r.score, 0) / known.length) : null;
     const all = known.length === 4;
     const sure = !a.includes(3);
-    const one = a.filter(x => x === 3).length === 1;
+    const unsure = a.filter(x => x === 3).length;
+    const one = unsure === 1;
+    const leakNames = ['getting found', 'catching leads', 'getting the work done', 'keeping customers'];
     let leak = -1;
     res.forEach((r, k) => { if (r.score !== null && r.score < 100 && (leak < 0 || r.score < res[leak].score)) leak = k; });
     const tied = res.map((r, k) => k).filter(k => leak >= 0 && k !== leak && res[k].score === res[leak].score);
@@ -90,10 +92,11 @@ export class MiniAudit extends DCLogic {
       canBack: n > 0, back: () => this.setState({ a: a.slice(0, -1) }),
       overall: overall === null ? 'N/A' : overall, areas: res,
       scope: !known.length ? 'No score yet.' : sure ? 'Out of 100. Higher is better.' : all ? 'Out of 100, not counting your "Not sure" answers.' : 'Out of 100 so far, from ' + known.length + ' of 4 areas.',
-      leakTitle: leak >= 0 ? (all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + ['getting found', 'catching leads', 'delivery', 'keeping customers'][leak] : sure ? 'No clear leak in your answers' : known.length ? "Your leak may be in what you can't see" : 'We need a few more answers',
-      leakBody: leak >= 0 ? leaks[leak] + (tied.length ? tied.length === 3 ? ' All four areas scored the same, so start here.' : ' ' + tied.map(k => areas[k]).join(' and ') + ' scored the same, so look there next.' : '') + (sure ? '' : one ? ' You picked "Not sure" on one question, so we left it out. Finding that answer is a good next step.' : ' You picked "Not sure" on some questions, so we left those out. Finding those answers is a good next step.') : sure ? 'You have a strong base. A closer look could show where to grow next.' : known.length ? one ? 'You picked "Not sure" on one question, so this score only counts the rest. Start by finding that answer, or book a call and we\'ll work through it together.' : 'You picked "Not sure" on some questions, so this score only counts the rest. Start by finding those answers, or book a call and we\'ll work through them together.' : 'You picked "Not sure" too often for us to score you yet. Start over with your best guess, or book a call and we\'ll work through it together.',
+      leakName: leak >= 0 ? leakNames[leak] : '',
+      leakTitle: leak >= 0 ? (tied.length ? 'Start here: ' : res[leak].score >= 80 ? 'One place to tighten up: ' : all ? 'Your biggest leak: ' : 'Your biggest leak so far: ') + leakNames[leak] : sure ? "I don't see a leak in your answers" : known.length ? "Your leak may be in what you can't see" : 'I need a few more answers',
+      leakBody: leak >= 0 ? leaks[leak] + (tied.length ? tied.length === 3 ? ' All four areas scored the same, so start with this one.' : ' ' + tied.map(k => areas[k]).join(' and ') + ' scored the same, so look there next.' : '') + (sure ? '' : one ? ' You picked "Not sure" on one question, so I left it out. Go find that answer next.' : ' You picked "Not sure" on ' + unsure + ' questions, so I left them out. Go find those answers next.') : sure ? "Nice work. You're doing a lot right. If you want to talk about what's next, book a call." : known.length ? one ? 'You picked "Not sure" on one question, so this score only counts the rest. Go find that answer, or book a call and we\'ll work through it together.' : 'You picked "Not sure" on ' + unsure + ' questions, so this score only counts the rest. Go find those answers, or book a call and we\'ll work through them together.' : 'There were too many "Not sure" answers for me to give you a fair score. That\'s okay. Try again with your best guess, or book a call and we\'ll go through them together.',
       hasFix: fix !== '', fix: fix,
-      callNote: known.length ? 'Bring your score, and Shelbie will go over it with you.' : 'Shelbie will go through the questions with you.',
+      callNote: known.length ? "We'll go over your score and what I'd do first. You won't need to share any logins." : "We'll go through the questions together.",
       sent: this.state.sent, notSent: !this.state.sent,
       submit: e => { e.preventDefault(); this.setState({ sent: true }); },
       restart: () => this.setState({ a: [], sent: false })
