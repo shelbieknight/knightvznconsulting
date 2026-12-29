@@ -246,7 +246,7 @@ main>.eh>.ein{position:relative;z-index:1;max-width:1288px;min-height:640px;marg
 .h3l{margin:0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(38px,4.7vw,66px);line-height:1.08;letter-spacing:-.025em;color:#f1f4f9}
 .h3l span{display:block}
 .hsub{margin:26px 0 0;font-size:21px;line-height:1.5;color:#c3cad8;max-width:36em;text-wrap:balance}
-.knt{position:absolute;width:660px;height:620px;left:max(60%,calc(50% + 190px));top:50%;transform:translateY(-50%)}
+
 .endh{text-align:left}
 .who{margin:0 0 18px;font-weight:600;font-size:17px;color:#b3a4ff}
 .eh .h3l{max-width:12.2em;font-size:clamp(38px,4.6vw,64px)}
@@ -260,13 +260,26 @@ main>.eh>.ein{position:relative;z-index:1;max-width:1288px;min-height:640px;marg
 .endh{font-size:clamp(34px,4.4vw,60px)}.endh+.lead{margin-bottom:0}
 .mt+.kact{margin-top:48px}
 @media (max-width:1000px){.pn,.mt{grid-template-columns:1fr 1fr}}
-@media (min-width:641px) and (max-width:1100px){.knt{width:440px;height:414px;left:64%;opacity:.55}}
+@media (min-width:641px) and (max-width:1100px){}
 @media (max-width:640px){
 .eh{background:radial-gradient(80% 34% at 50% 88%,rgba(84,72,214,.45),transparent),#080b12}
 main>.eh>.ein{min-height:0;padding:44px 24px 300px!important}
 .eh .h3l,.endh{font-size:min(10.4vw,42px)}
 .hsub{font-size:19px;margin-top:20px}
 .who{font-size:16px;margin-bottom:14px}
-.knt{width:300px;height:282px;left:50%;margin-left:-150px;top:auto;bottom:10px;transform:none}
+
 .pn,.mt{grid-template-columns:1fr;gap:26px}
 }
+.mt h3 small{display:block;margin-top:6px;font-size:18px;font-stretch:100%;color:#f1f4f9}
+.small{margin:40px 0 0;font-size:17px;color:#c3cad8;max-width:44em}.small a{color:#b3a4ff}
+.apg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"h f" "n f";grid-template-rows:auto 1fr;gap:0 72px;align-items:start}
+.apg>.aph{grid-area:h}.apg>.nx{grid-area:n}.apg>:not(.aph):not(.nx){grid-area:f}
+@media (max-width:920px){.apg{grid-template-columns:1fr;grid-template-areas:"h" "f" "n";gap:36px}.apg>.nx{margin-top:0!important}}
+/* Homepage picture: four stars, one for each step */
+.stars{position:absolute;height:100%;width:auto;top:0;right:max(0px,calc(50% - 760px))}
+.eh .h3l{max-width:none}
+.eh>.ein>*{max-width:760px}
+.eh .hsub{max-width:33em}
+@media (min-width:641px) and (max-width:1180px){.stars{height:380px;top:auto;bottom:0}}
+@media (min-width:641px) and (max-width:900px){.stars{height:300px;right:-10px}}
+@media (max-width:640px){.stars{height:200px;top:auto;bottom:8px;right:auto;left:50%;transform:translateX(-50%)}main>.eh>.ein{padding-bottom:220px!important}}

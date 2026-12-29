@@ -76,6 +76,19 @@ document.addEventListener("click", (event) => {
   link.href = url.href;
 }, true);
 
+// ---- Count taps that lead to the application, and which page they came from
+document.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="/apply"]')) trackEvent("apply_click", { from_page: window.location.pathname });
+});
+
+// ---- Homepage headline test: which one they saw, and whether they tapped its button
+const { hero } = document.documentElement.dataset;
+if (hero && !/[?&]hero=/.test(window.location.search)) {
+  if (analyticsOn()) { try { localStorage.setItem("kv-hero", hero); } catch { /* storage is off */ } }
+  trackEvent("hero_view", { hero });
+  document.querySelector(".eh .kb").addEventListener("click", () => trackEvent("hero_click", { hero }));
+}
+
 // ---- Phone menu: close it with Escape, a tap outside, or by moving past it
 const menu = document.querySelector(".mnu");
 if (menu) {
@@ -340,7 +353,7 @@ const resultsText = () => {
 
 document.getElementById("dl-results")?.addEventListener("click", (event) => {
   event.preventDefault();
-  const text = `KnightVzn mini audit results\nhttps://knightvzn.ai/free-audit\n\n${resultsText()}\n\nWant help? Book a free call: https://calendly.com/shelbieknight\n`;
+  const text = `KnightVzn mini audit results\nhttps://knightvzn.ai/free-audit\n\n${resultsText()}\n\nWant help? Apply for the full audit: https://knightvzn.ai/apply\n`;
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
   link.download = "my-mini-audit-results.txt";
@@ -390,6 +403,16 @@ all("form[data-form]").forEach((form) => {
       data.set(name, /^[a-z]+:\/\//i.test(address) ? address : `https://${address}`);
     });
     if (page === "MiniAudit") data.append("results", resultsText());
+    // Send the mini audit score along when they took it in this same tab
+    if (form.dataset.form === "full_audit") {
+      const { a } = kept();
+      const quiz = new MiniAudit();
+      if (Array.isArray(a) && a.length === quiz.renderVals().total) {
+        quiz.state.a = a;
+        const { overall, leakTitle } = quiz.renderVals();
+        data.append("mini_audit", `${overall}${overall === "N/A" ? "" : " out of 100"}. ${leakTitle}`);
+      }
+    }
     if (page === "LostLeads") {
       const { leads, buy, sale } = logic.state;
       const { ok, value } = logic.renderVals();
