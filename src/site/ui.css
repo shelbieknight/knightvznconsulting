@@ -319,3 +319,33 @@ main>.cz4>.htx{padding-top:60px!important;padding-bottom:190px!important}
 .cz4 .bg{top:auto;height:170px}
 }
 main>section>.orb{padding:0!important}
+
+/* Left hero designs (test page) */
+.ll{position:relative;overflow:hidden;background:#080b12;color:#f1f4f9;min-height:680px;display:flex;align-items:center}
+main>.ll>.lin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 24px!important;box-sizing:border-box}
+.ll .htx{padding:80px 0}
+.ll .h3l{font-size:clamp(38px,4.9vw,68px)}
+main>section>.orb2{position:absolute;padding:0!important;width:1500px;height:1500px;border-radius:50%;left:56%;top:210px;background:#080b12;box-shadow:-2px -2px 0 #c9d2ff,-6px -8px 30px #7f8cff,-20px -26px 110px rgba(110,92,246,.75)}
+.lz1{background:radial-gradient(60% 90% at 88% 40%,rgba(64,72,210,.4),rgba(38,96,190,.14) 55%,transparent),#080b12}
+.lz2{background:radial-gradient(55% 90% at 0 100%,rgba(84,72,214,.42),transparent),#080b12}
+.lz2 .h3l{font-size:clamp(38px,8vw,112px);line-height:1.02}
+.lz3{background:radial-gradient(32% 62% at 80% 50%,rgba(96,84,240,.55),rgba(38,96,190,.16) 60%,transparent),#080b12}
+.mk{position:absolute;left:80%;top:50%;width:min(27vw,380px);transform:translate(-50%,-50%);filter:brightness(0) invert(1)}
+.lz4{background:radial-gradient(34% 64% at 80% 50%,rgba(84,72,214,.36),transparent),#080b12}
+.ring{position:absolute;left:80%;top:50%;width:min(29vw,410px);transform:translate(-50%,-50%);font-family:Archivo,sans-serif}
+@media (max-width:640px){
+.ll{min-height:0;flex-direction:column;align-items:stretch}
+main>.ll .htx{padding:60px 0!important}
+.ll .h3l{font-size:min(11.4vw,46px)}
+.lz2 .h3l{font-size:min(14vw,58px)}
+main>.lz1 .htx{padding-bottom:170px!important}
+main>section>.orb2{width:900px;height:900px;left:20%;top:auto;bottom:-790px}
+.lz1{background:radial-gradient(90% 50% at 80% 90%,rgba(64,72,210,.4),transparent),#080b12}
+.lz3 .mk,.lz4 .ring{position:static;transform:none;order:2;width:190px;margin:0 auto 60px;display:block}
+.lz4 .ring{width:230px}
+.lz3{background:radial-gradient(80% 34% at 50% 82%,rgba(96,84,240,.55),transparent),#080b12}
+.lz4{background:radial-gradient(80% 34% at 50% 82%,rgba(84,72,214,.4),transparent),#080b12}
+main>.lz3 .htx,main>.lz4 .htx{padding-bottom:44px!important}
+}
+@media (min-width:641px){.lz2 .h3l{font-size:clamp(38px,6.8vw,96px)}.mk{left:83.5%;width:min(21vw,320px)}.ring{left:83.5%;width:min(25vw,370px)}}
+@media (min-width:641px) and (max-width:1000px){.mk,.ring{display:none}}
