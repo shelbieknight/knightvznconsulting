@@ -283,3 +283,38 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 @media (max-width:640px){.h3l,.hc .h3l{font-size:min(11.4vw,46px)}.h3l .gtx{white-space:normal}.hc .htx,.hpi .htx{min-width:0}}
 @media (min-width:641px){.hp img{width:58%;object-position:88% 40%}.hp .h3l{font-size:clamp(38px,4.4vw,60px)}}
 @media (max-width:640px){.hp .hpi{min-height:0;padding:0 24px}.hp .hpi .htx{padding:0 0 56px}}
+
+/* Centered hero designs (test page) */
+.cc{position:relative;overflow:hidden;background:#080b12;color:#f1f4f9;min-height:700px;display:grid;place-items:center;text-align:center;padding:0 24px}
+.cc .htx{padding:84px 0;min-width:0;width:100%}
+.cc .h3l{font-size:clamp(38px,6vw,84px)}
+.cc .hsub{margin-left:auto;margin-right:auto}
+.cc .kact{justify-content:center}
+.cc .bg{position:absolute;pointer-events:none}
+.cz1 .htx{padding:64px 0 190px}
+.orb{position:absolute;left:50%;bottom:-1660px;width:2600px;height:1800px;margin-left:-1300px;border-radius:50%;background:#080b12;box-shadow:0 -2px 0 #c9d2ff,0 -8px 30px #7f8cff,0 -30px 110px rgba(110,92,246,.75),0 -90px 240px rgba(58,120,230,.35)}
+.cz2{background:radial-gradient(45% 60% at 50% 45%,rgba(84,72,214,.34),transparent),#080b12}
+.cz2 .h3l{line-height:1.04}
+.cz2 .h3l span:nth-child(1){font-size:.56em;color:#aab4c8;margin-bottom:.12em}
+.cz2 .h3l span:nth-child(2){font-size:.8em;margin-bottom:.06em}
+.cz2 .h3l span:nth-child(3){font-size:1.2em}
+.cz3{background:radial-gradient(40% 60% at 50% 50%,rgba(70,60,190,.42),transparent),#080b12}
+.cz3 .bg{left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;-webkit-mask-image:radial-gradient(circle,transparent 18%,#000 46%);mask-image:radial-gradient(circle,transparent 18%,#000 46%)}
+.cz4 .bg{inset:0;width:100%;height:100%}
+@media (max-width:640px){
+.cc{min-height:0}.cc .htx{padding:72px 0}
+.cc .h3l{font-size:min(11.4vw,46px)}
+.cz1 .htx{padding:60px 0 130px}
+.orb{width:1100px;height:900px;margin-left:-550px;bottom:-820px}
+.cz2 .h3l span:nth-child(1){font-size:.7em}.cz2 .h3l span:nth-child(2){font-size:.86em}.cz2 .h3l span:nth-child(3){font-size:1.12em}
+.cz3 .bg{width:900px;height:900px;margin:-450px 0 0 -450px}
+.cz4 .htx{padding:64px 0 120px}
+}
+.cz1{background:radial-gradient(75% 85% at 50% 92%,rgba(64,72,210,.42),rgba(38,96,190,.16) 50%,transparent),#080b12}
+.orb{box-shadow:0 -2px 0 #c9d2ff,0 -8px 30px #7f8cff,0 -26px 100px rgba(110,92,246,.7)}
+@media (max-width:640px){
+main>.cz1>.htx{padding-top:60px!important;padding-bottom:150px!important}
+.orb{width:1000px;height:900px;margin-left:-500px;bottom:-810px}
+main>.cz4>.htx{padding-top:60px!important;padding-bottom:190px!important}
+.cz4 .bg{top:auto;height:170px}
+}
