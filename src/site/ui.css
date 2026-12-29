@@ -240,3 +240,8 @@ nav[aria-label="Main"] a:hover{color:#f1f4f9!important;text-decoration-line:unde
 .agd li p{margin:0;font-size:18px;font-weight:600;line-height:1.35}
 .qfree span{display:block}
 @media (max-width:700px){.tlk .in{grid-template-columns:1fr;padding:48px 24px 56px;gap:36px}.tlk .in>div>p:not(.hd){font-size:18px}.agd{padding:20px 20px 22px}}
+/* Homepage picture without a photo */
+.hgr{align-self:center;padding:40px 0}
+.hgr .hsvg{display:block;position:relative;width:100%;height:auto;font-family:Archivo,sans-serif}
+.hgr .hcap{margin:26px 0 0;padding:0}
+@media (max-width:1000px){.hgr{max-width:520px;padding:8px 0 44px}}
