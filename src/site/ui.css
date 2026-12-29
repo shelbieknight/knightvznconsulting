@@ -283,3 +283,5 @@ main>.eh>.ein{min-height:0;padding:44px 24px 300px!important}
 @media (min-width:641px) and (max-width:1180px){.stars{height:380px;top:auto;bottom:0}}
 @media (min-width:641px) and (max-width:900px){.stars{height:300px;right:-10px}}
 @media (max-width:640px){.stars{height:200px;top:auto;bottom:8px;right:auto;left:50%;transform:translateX(-50%)}main>.eh>.ein{padding-bottom:220px!important}}
+[data-if="sent"] h2{scroll-margin-top:80px}
+.st2 dd{overflow-wrap:anywhere}

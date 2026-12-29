@@ -393,6 +393,9 @@ all("form[data-form]").forEach((form) => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
     if (button.disabled) return;
+    // Spaces alone don't count as an answer
+    const empty = all("input[required], textarea[required]", form).find((box) => !box.value.trim());
+    if (empty) { empty.value = ""; empty.reportValidity(); return; }
     const error = form.querySelector("[data-error]");
     const label = button.innerHTML;
     const data = new FormData(form);
