@@ -275,13 +275,19 @@ main>.eh>.ein{min-height:0;padding:44px 24px 300px!important}
 .apg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"h f" "n f";grid-template-rows:auto 1fr;gap:0 72px;align-items:start}
 .apg>.aph{grid-area:h}.apg>.nx{grid-area:n}.apg>:not(.aph):not(.nx){grid-area:f}
 @media (max-width:920px){.apg{grid-template-columns:1fr;grid-template-areas:"h" "f" "n";gap:36px}.apg>.nx{margin-top:0!important}}
-/* Homepage picture: four stars, one for each step */
-.stars{position:absolute;height:100%;width:auto;top:0;right:max(0px,calc(50% - 760px))}
+/* Homepage picture: a clear night, with four stars, one for each step */
+.eh,main>.eh{background:#080b12}
+main>section>.sky{position:absolute;inset:0;max-width:none;margin:0;padding:0!important;background:linear-gradient(rgba(8,11,18,0) 8%,rgba(43,42,120,.5) 58%,rgba(111,116,230,.62) 86%);-webkit-mask-image:linear-gradient(90deg,transparent 34%,#000 68%);mask-image:linear-gradient(90deg,transparent 34%,#000 68%)}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:38%;display:block}
+.stars{position:absolute;top:0;right:max(0px,calc(50% - 760px));width:min(50%,680px);height:auto}
 .eh .h3l{max-width:none}
 .eh>.ein>*{max-width:760px}
 .eh .hsub{max-width:33em}
-@media (min-width:641px) and (max-width:1180px){.stars{height:380px;top:auto;bottom:0}}
-@media (min-width:641px) and (max-width:900px){.stars{height:300px;right:-10px}}
-@media (max-width:640px){.stars{height:200px;top:auto;bottom:8px;right:auto;left:50%;transform:translateX(-50%)}main>.eh>.ein{padding-bottom:220px!important}}
+@media (min-width:641px) and (max-width:1100px){.stars{width:36%;top:0}main>section>.sky{-webkit-mask-image:linear-gradient(90deg,transparent 48%,#000 84%);mask-image:linear-gradient(90deg,transparent 48%,#000 84%)}}
+@media (max-width:640px){
+main>section>.sky{top:auto;height:300px;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.stars{width:100%;top:auto;bottom:75px;right:0}
+main>.eh>.ein{padding-bottom:290px!important}
+}
 [data-if="sent"] h2{scroll-margin-top:80px}
 .st2 dd{overflow-wrap:anywhere}
