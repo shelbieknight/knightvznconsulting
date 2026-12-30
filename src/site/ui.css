@@ -316,3 +316,6 @@ main>.eh>.ein{padding-bottom:290px!important}
 .gt{margin-top:56px;border:1px solid #7d6cf2;background:#141b2b;padding:clamp(26px,3.4vw,40px)}
 .gt h2,.gt h3{margin:0 0 10px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.2;color:#f1f4f9}
 .gt p{margin:0;font-size:20px;line-height:1.5;color:#f1f4f9;max-width:44em}.gt .gtn{margin-top:12px;font-size:16px;color:#c3cad8}
+
+@media (min-width:901px){.endh{font-size:clamp(38px,4.1vw,56px)}}
+.endh span{text-wrap:balance}
