@@ -298,3 +298,12 @@ main>.eh>.ein{padding-bottom:290px!important}
 .ck{list-style:none;margin:0;padding:0;display:grid;gap:16px;font-size:19px;color:#c3cad8}
 .ck li{position:relative;padding-left:36px}.ck li::before{content:"\2713";position:absolute;left:0;color:#b3a4ff;font-weight:700}.ck.no li::before{content:"\2715";color:#97a1b5}
 @media (max-width:760px){.p3,.fit{grid-template-columns:1fr}}
+
+/* Success stories, with the founder's photo */
+.prf{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:56px 72px;align-items:center}
+.prf h3,.prf2 h3{margin:0 0 8px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:26px;line-height:1.2}
+.prf p,.prf2 p{margin:0;color:#c3cad8}.prf p{margin-bottom:28px}
+.fdr{margin:0;background:linear-gradient(#1b1f45,#3a3f96)}.fdr img{display:block;width:100%;height:auto;padding-top:24px;box-sizing:border-box}
+.fdr figcaption{background:#080b12;padding:14px 18px;color:#c3cad8}.fdr strong{display:block;color:#f1f4f9;font-size:19px}
+.prf2{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;margin-top:56px;padding-top:44px;border-top:1px solid #38445c}
+@media (max-width:900px){.prf,.prf2{grid-template-columns:1fr}.fdr{max-width:400px}}
