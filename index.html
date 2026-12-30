@@ -58,10 +58,10 @@
   var hero = pick === "a" || pick === "b" ? pick : kept === "a" || kept === "b" ? kept : Math.random() < 0.5 ? "a" : "b";
   document.documentElement.dataset.hero = hero;
   if (hero === "b") {
-    document.getElementById("hero-1").textContent = "Stop running your business";
-    document.getElementById("hero-2").textContent = "in the dark.";
+    document.getElementById("hero-1").textContent = "See what you've";
+    document.getElementById("hero-2").textContent = "been missing.";
     document.addEventListener("DOMContentLoaded", function () {
-      document.getElementById("hero-sub").textContent = "Leads get missed and customers drift away before you notice. We find what to fix first, then our team fixes it.";
+      document.getElementById("hero-sub").textContent = "Leads go unanswered and customers drift away before you notice. We find what to fix first, then our team fixes it.";
     });
   }
 })();
