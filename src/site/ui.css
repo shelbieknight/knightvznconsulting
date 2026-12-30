@@ -307,3 +307,12 @@ main>.eh>.ein{padding-bottom:290px!important}
 .fdr figcaption{background:#080b12;padding:14px 18px;color:#c3cad8}.fdr strong{display:block;color:#f1f4f9;font-size:19px}
 .prf2{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;margin-top:56px;padding-top:44px;border-top:1px solid #38445c}
 @media (max-width:900px){.prf,.prf2{grid-template-columns:1fr}.fdr{max-width:400px}}
+
+/* Numbers under the hero, and the audit guarantee */
+.pfl{margin:0 0 30px;font-family:Archivo,sans-serif;font-size:18px;line-height:1.45;font-weight:600;color:#c3cad8}
+.st4{margin:0;display:grid;gap:26px 36px;grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.st4{grid-template-columns:1fr 1fr!important}}
+.prf p+p{margin-bottom:0;color:#f1f4f9}
+.gt{margin-top:56px;border:1px solid #7d6cf2;background:#141b2b;padding:clamp(26px,3.4vw,40px)}
+.gt h2,.gt h3{margin:0 0 10px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.2;color:#f1f4f9}
+.gt p{margin:0;font-size:20px;line-height:1.5;color:#f1f4f9;max-width:44em}.gt .gtn{margin-top:12px;font-size:16px;color:#c3cad8}
