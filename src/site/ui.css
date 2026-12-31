@@ -322,3 +322,24 @@ main>.eh>.ein{padding-bottom:290px!important}
 .eh .hsub{text-wrap:pretty}
 
 .eh .who{text-wrap:balance}
+
+/* Homepage: Shelbie beside the headline, in front of the night sky */
+main>.eh>.ein.hero{display:grid;min-height:0;padding:0 24px!important}
+.eh>.ein.hero>*{max-width:none}
+.eh .htx{padding:72px 0}
+.eh .h3l{font-size:clamp(38px,4.1vw,58px)}
+.eh .hfig:before{display:none}
+.eh .hfig img{-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}
+.eh .hcap{color:#f1f4f9;text-wrap:balance}
+.eh .stars{opacity:.85}
+.eh.eh .hsub{text-wrap:balance}
+.prf2.three{grid-template-columns:repeat(3,1fr);gap:32px 56px;margin-top:0;padding-top:0;border-top:0}
+.prf2.three p+p{margin-top:14px;color:#f1f4f9}
+@media (max-width:900px){.prf2.three{grid-template-columns:1fr}}
+@media (min-width:641px) and (max-width:1000px){.eh .htx{padding:56px 0}}
+@media (max-width:640px){
+main>.eh>.ein.hero{padding:0 24px!important}
+.eh .htx{padding:44px 0 8px}
+.eh .h3l{font-size:min(10.4vw,42px)}
+.eh .stars{bottom:215px}
+}
