@@ -343,3 +343,18 @@ main>.eh>.ein.hero{padding:0 24px!important}
 .eh .h3l{font-size:min(10.4vw,42px)}
 .eh .stars{bottom:215px}
 }
+
+/* Sample 90-day plan */
+.spt{margin:0;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(36px,4.6vw,60px);line-height:1.08;letter-spacing:-.025em}
+.spt span{display:block}
+.mock{margin:28px 0 0;padding:16px 20px;border-left:3px solid #7d6cf2;background:#141b2b;color:#c3cad8;max-width:44em}.mock strong{color:#f1f4f9}
+.plist,.mlist{list-style:none;margin:0;padding:0}
+.plist{counter-reset:p}.plist li{counter-increment:p;display:grid;grid-template-columns:44px 1fr 270px;gap:8px 28px;padding:26px 0;border-top:1px solid #38445c}
+.plist li::before{content:counter(p);font-family:Archivo,sans-serif;font-weight:700;font-size:30px;line-height:1.1;color:#b3a4ff}
+.plist h3,.mlist h3,.kfs h3{margin:0 0 8px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:22px;line-height:1.25}
+.plist p,.mlist p,.kfs p{margin:0;color:#c3cad8}.est strong{display:block;font-size:20px;color:#f1f4f9}
+.mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.mlist>li{background:#141b2b;border-top:2px solid #7d6cf2;padding:26px}
+.when{display:block;margin-bottom:8px;font-weight:600;color:#b3a4ff}.mlist ul{margin:0 0 20px;padding-left:20px;color:#c3cad8;display:grid;gap:10px}
+.mlist p+p{margin-top:14px}.mlist p strong{display:block;color:#f1f4f9}
+.kfs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px}
+@media (max-width:900px){.mlist,.kfs{grid-template-columns:1fr}.plist li{grid-template-columns:36px 1fr;gap:10px 14px}.plist .est{grid-column:2}}
