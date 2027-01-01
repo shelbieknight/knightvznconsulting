@@ -48,7 +48,7 @@
 <div class="htx">
 <h1 class="lock"><span>More leads.</span> <span>More sales.</span> <span class="gtx">More repeat customers.</span></h1>
 <p style="margin: 28px 0 0; font-size: 20px; color: #c3cad8; max-width: 32em">I'm Shelbie Knight. My team and I find what's holding your business back, then do the work to fix it: marketing, sales, operations, customer service and HR. AI helps us move faster. Our experts make sure it's right.</p>
-<div class="kact"><a href="/free-audit" class="kb">Get your free mini audit</a><a href="/contact" class="klink">Have a question? Send me a message</a><p class="knote">10 quick questions. Instant score.</p></div>
+<div class="kact"><a href="/free-audit" class="kb">Get your free mini audit</a><span class="ks"><a href="/full-audit" class="klink">Ready for the full audit?</a><a href="#contact" class="klink">Have a question?</a></span><p class="knote">10 quick questions. Instant score.</p></div>
 </div>
 <figure class="hfig">
 <img fetchpriority="high" src="/images/shelbie-cutout-2.webp" alt="Shelbie Knight, founder of KnightVzn" width="1100" height="994">
@@ -199,12 +199,40 @@
 </div>
 </section>
 
+<section id="contact" style="background: #080b12; color: #f1f4f9">
+<div style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 72px; align-items: start">
+<div>
+<h2 class="sh" style="margin: 0; font-family: Archivo, sans-serif">Contact us</h2>
+<p style="margin: 18px 0 0; font-size: 19px; color: #c3cad8; max-width: 30em">Tell us what you need help with. A few sentences is plenty. Your message goes straight to Shelbie, and she'll email you back.</p>
+</div>
+<div style="box-shadow: 0 0 0 1px rgba(125,108,242,.4), 0 18px 50px rgba(40,60,180,.16); background: #080b12; padding: clamp(24px, 3vw, 40px)">
+<div data-if="notSent">
+<h3 style="margin: 0 0 20px; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 26px; line-height: 1.2; font-weight: 600">Send a message</h3>
+<form data-clarity-mask="true" data-form="contact_message" action="https://api.web3forms.com/submit" method="post" style="display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">First name<input name="name" type="text" required="required" autocomplete="given-name" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Email<input name="email" type="email" required="required" autocomplete="email" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Your message<textarea name="message" rows="5" required="required" style="box-sizing: border-box; width: 100%; border: 1px solid #7a8496; background: #080b12; color: #f1f4f9; padding: 14px; border-radius: 0; font: inherit"></textarea></label>
+<input type="hidden" name="access_key" value="0861ce63-d0e0-40fc-adf5-8d8fb5523800"><input type="hidden" name="subject" value="Homepage message"><input type="hidden" name="from_name" value="knightvzn.ai"><input type="hidden" name="page" value="https://knightvzn.ai/ (homepage form)"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-label="Leave this empty" style="display: none">
+<button type="submit" class="kb" style="width: 100%">Send your message</button>
+<p data-error role="alert" class="wide" hidden style="margin: 0; border: 2px solid #f1f4f9; border-radius: 0; padding: 12px 14px">That didn't go through. Please try again, or email <a href="mailto:shelbie@knightvzn.ai">shelbie@knightvzn.ai</a>.</p>
+</form>
+<p style="margin: 16px 0 0; font-size: 15px; color: #c3cad8">We use this only to reply to you.</p>
+<p style="margin: 16px 0 0; color: #c3cad8">Rather email? <a href="mailto:shelbie@knightvzn.ai" style="color: #f1f4f9; font-weight: 500">shelbie@knightvzn.ai</a></p>
+<p style="margin: 10px 0 0; color: #c3cad8">Ready for the full audit? <a href="/apply" style="color: #f1f4f9; font-weight: 500">Apply here</a></p>
+</div>
+<div data-if="sent" hidden>
+<h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-stretch: 112%; font-size: 28px; line-height: 1.2; font-weight: 600">We got your message</h3>
+<p role="status" style="margin: 0; color: #c3cad8">Shelbie will read it and email you back.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section style="background: #141b2b; color: #f1f4f9">
 <div class="cl" style="max-width: 1240px; margin: 0 auto; padding: 112px 24px">
 <h2 class="ch" style="margin: 0; font-family: Archivo, sans-serif">Your next customer may already be on your list.</h2>
 <p style="margin: 22px 0 0; font-size: 19px; color: #c3cad8; max-width: 36em">Find out what's stopping them. It's 10 quick questions, it's free, and you'll see your score right away.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px"><a href="/free-audit" class="kb">Get your free mini audit</a><a href="/full-audit" class="kb2" style="text-decoration: none; font-weight: 600; display: inline-block; border: 1px solid #7a8496; color: #f1f4f9; padding: 15px 26px">See the full audit</a></div>
-<p class="wr">Have a question? <a href="/contact">Send me a message</a></p>
 </div>
 </section>
 
