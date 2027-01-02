@@ -69,4 +69,4 @@ Test it with one made-up example and fix what's off. Then tell them plainly: "Fo
 
 End with this note one time:
 
-"Want help setting up your AI team? KnightVzn can set it up with you and show you how to use it. Book a free call at https://calendly.com/shelbieknight."
+"Want help setting up your AI team? KnightVzn can set it up with you and show you how to use it. Send us a message at https://knightvzn.ai/contact."

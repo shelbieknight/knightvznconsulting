@@ -76,6 +76,19 @@ document.addEventListener("click", (event) => {
   link.href = url.href;
 }, true);
 
+// ---- Count taps that lead to the application, and which page they came from
+document.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="/apply"]')) trackEvent("apply_click", { from_page: window.location.pathname });
+});
+
+// ---- Homepage headline test: which one they saw, and whether they tapped its button
+const { hero } = document.documentElement.dataset;
+if (hero && !/[?&]hero=/.test(window.location.search)) {
+  if (analyticsOn()) { try { localStorage.setItem("kv-hero", hero); } catch { /* storage is off */ } }
+  trackEvent("hero_view", { hero });
+  document.querySelector(".eh .kb").addEventListener("click", () => trackEvent("hero_click", { hero }));
+}
+
 // ---- Phone menu: close it with Escape, a tap outside, or by moving past it
 const menu = document.querySelector(".mnu");
 if (menu) {
@@ -194,6 +207,21 @@ const kept = () => {
 const showSent = (sent) => {
   all('[data-if="sent"]').forEach((el) => { el.hidden = !sent; });
   all('[data-if="notSent"]').forEach((el) => { el.hidden = sent; });
+  gate();
+};
+
+// Mini audit: the score and the leak show right away. The first fix and the four area scores show after the email.
+// Nothing is held back when there's no fix to show, or when the form can't be sent.
+let formDown = false;
+const gate = () => {
+  if (page !== "MiniAudit") return;
+  const sent = !document.querySelector('[data-if="sent"]').hidden;
+  const locked = logic.renderVals().hasFix && !sent && !formDown;
+  all("[data-lock]").forEach((el) => { el.hidden = locked; });
+  // What comes next only shows once they have a score and can see all of it
+  const { done, overall } = logic.renderVals();
+  all("[data-after]").forEach((el) => { el.hidden = locked || !done || overall === "N/A"; });
+  all("[data-gate]").forEach((el) => { el.hidden = (el.dataset.gate === "on") !== locked; });
 };
 
 if (Logic) {
@@ -211,6 +239,7 @@ if (Logic) {
       if (key !== "sent" && key !== "notSent") node.hidden = !values[key];
     });
     all('[data-act="people"]').forEach((node) => node.setAttribute("aria-pressed", String(values.people[node.dataset.i].on)));
+    gate();
   };
   logic.onChange = draw;
   if (page === "BooksCheck" || page === "RealPay") draw();
@@ -324,7 +353,7 @@ const resultsText = () => {
 
 document.getElementById("dl-results")?.addEventListener("click", (event) => {
   event.preventDefault();
-  const text = `KnightVzn mini audit results\nhttps://knightvzn.ai/free-audit\n\n${resultsText()}\n\nWant help? Book a free call: https://calendly.com/shelbieknight\n`;
+  const text = `KnightVzn mini audit results\nhttps://knightvzn.ai/free-audit\n\n${resultsText()}\n\nWant help? Apply for the full audit: https://knightvzn.ai/apply\n`;
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
   link.download = "my-mini-audit-results.txt";
@@ -349,8 +378,7 @@ const loadText = async (box) => {
 
 // A note in the lead email: what to talk about first, and whether to ask about their books
 const fitNote = () => {
-  const { leakTitle } = logic.renderVals();
-  const leak = /^Your biggest leak/.test(leakTitle) ? leakTitle.split(": ")[1] : "";
+  const leak = logic.renderVals().leakName;
   const start = leak ? `Start with ${leak} (Shelbie).`
     : logic.state.a.includes(3) ? 'No leak shows yet because they picked "Not sure". Start with those answers (Shelbie).'
     : "No clear leak in their answers. Ask what they need (Shelbie).";
@@ -365,8 +393,11 @@ all("form[data-form]").forEach((form) => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
     if (button.disabled) return;
+    // Spaces alone don't count as an answer
+    const empty = all("input[required], textarea[required]", form).find((box) => !box.value.trim());
+    if (empty) { empty.value = ""; empty.reportValidity(); return; }
     const error = form.querySelector("[data-error]");
-    const label = button.textContent;
+    const label = button.innerHTML;
     const data = new FormData(form);
     if (!analyticsOn()) visit = { source: "Not shared", campaign: "", landing: "" };
     const anthonys = fromAnthony && analyticsOn();
@@ -375,6 +406,16 @@ all("form[data-form]").forEach((form) => {
       data.set(name, /^[a-z]+:\/\//i.test(address) ? address : `https://${address}`);
     });
     if (page === "MiniAudit") data.append("results", resultsText());
+    // Send the mini audit score along when they took it in this same tab
+    if (form.dataset.form === "full_audit") {
+      const { a } = kept();
+      const quiz = new MiniAudit();
+      if (Array.isArray(a) && a.length === quiz.renderVals().total) {
+        quiz.state.a = a;
+        const { overall, leakTitle } = quiz.renderVals();
+        data.append("mini_audit", `${overall}${overall === "N/A" ? "" : " out of 100"}. ${leakTitle}`);
+      }
+    }
     if (page === "LostLeads") {
       const { leads, buy, sale } = logic.state;
       const { ok, value } = logic.renderVals();
@@ -413,18 +454,22 @@ all("form[data-form]").forEach((form) => {
       if (page === "MiniAudit") keep(true);
       if (form.dataset.form === "ai_at_home") { try { sessionStorage.setItem("kv-home-bundle", "1"); } catch { /* the tools still show now */ } }
       const before = form.closest('[data-if="notSent"]');
-      const after = before.parentElement.querySelector('[data-if="sent"]');
+      const after = before.parentElement.querySelector('[data-if="sent"]') || document.querySelector('[data-if="sent"]');
       await loadText(after);
       before.hidden = true;
       after.hidden = false;
-      const heading = after.querySelector("h2, h3");
+      gate();
+      if (page === "MiniAudit") window.scrollTo(0, 0);
+      const heading = page === "MiniAudit" ? document.getElementById("leak") : after.querySelector("h2, h3");
       heading.tabIndex = -1;
       heading.focus();
     } catch {
       error.hidden = false;
+      formDown = true;
     } finally {
       button.disabled = false;
-      button.textContent = label;
+      button.innerHTML = label;
+      gate();
       if (!error.hidden) button.focus();
     }
   });
