@@ -364,3 +364,9 @@ main>.eh>.ein.hero{padding:0 24px!important}
 .kact:has(.ks) .knote{order:2;margin-top:-4px}.kact:has(.ks) .ks{order:3}
 @media (max-width:640px){.ks{order:3;justify-content:center;gap:0 26px}#contact{scroll-margin-top:0}}
 @media (min-width:641px) and (max-width:1100px){.hero .kact .ks{order:3}}
+
+.duo{margin-top:32px}.duo-b{display:flex;flex-wrap:wrap;gap:14px}.duo-b a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;text-decoration:none;font-weight:600;font-size:18px;box-sizing:border-box}
+.duo2{border:1px solid #7a8496;color:#f1f4f9;background:rgba(8,11,18,.5)}.duo-n{margin:18px 0 0;font-size:17px;line-height:1.6;color:#c3cad8}
+@media (max-width:640px){.duo-b a{width:100%}}
+.duo-n .klink{display:inline;padding:0;white-space:nowrap}
+@media (min-width:1100px){.duo-b{flex-wrap:nowrap}.duo-b a.kb,.duo-b a.duo2{min-width:0!important;flex:0 1 auto;padding:0 32px!important;white-space:nowrap}}
