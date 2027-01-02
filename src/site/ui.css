@@ -108,7 +108,7 @@ main p{max-width:36em}
 /* Homepage headline: every line the same size */
 main h1.lock{font-size:clamp(36px,12vw,54px);line-height:1.05;letter-spacing:-.035em}
 .lock span{width:fit-content;text-wrap:wrap}
-@media (min-width:641px){main h1.lock{font-size:clamp(30px,3.75vw,51px);line-height:1.08;letter-spacing:-.03em}.lock span:nth-child(-n+2){display:inline}}
+@media (min-width:641px){main h1.lock{font-size:clamp(30px,3.75vw,51px);line-height:1.1;letter-spacing:-.03em}}
 @media (max-width:960px){.c3{grid-template-columns:1fr!important}}
 @media (min-width:641px) and (max-width:1000px){.st2{grid-template-columns:1fr 1fr!important}}
 @media (min-width:641px){.kb,.kb2:not(.big){width:auto!important;min-width:min(300px,100%)}}
