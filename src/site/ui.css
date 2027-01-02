@@ -372,3 +372,4 @@ main>.eh>.ein.hero{padding:0 24px!important}
 .kact:has(.ks) .knote{order:2;margin-top:-4px}.kact:has(.ks) .ks{order:3}
 @media (max-width:640px){.ks{order:3;justify-content:center;gap:0 26px}#contact{scroll-margin-top:0}}
 @media (min-width:641px) and (max-width:1100px){.hero .kact .ks{order:3}}
+.qa summary{text-wrap:balance}
