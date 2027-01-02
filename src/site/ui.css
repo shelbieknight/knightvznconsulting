@@ -382,3 +382,19 @@ main>.eh>.ein.hero{padding:0 24px!important}
 
 /* Short headline: bigger on computers, and keep her photo below the stars */
 @media (min-width:1001px){main>.eh>.ein.hero{min-height:800px}.eh .htx{align-self:center;padding:48px 0}.eh .h3l{font-size:clamp(46px,5vw,72px);line-height:1.04}}
+
+/* Mini audit sample */
+.ma{background:#080b12;color:#f1f4f9}.ma-in{max-width:760px;margin:0 auto;padding:44px 24px 90px;min-height:560px;box-sizing:border-box}
+.ma-tag{margin:0 0 34px;padding:10px 14px;border:1px solid #7d6cf2;color:#c3cad8;font-size:16px}
+.ma h1,.ma h2{margin:0 0 14px;outline:none;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(28px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}.ma h3{margin:0 0 10px;font-family:Archivo,sans-serif;font-stretch:112%;font-size:22px;font-weight:600}
+.ma-s{margin:0 0 24px;color:#c3cad8}.ma-l{margin:22px 0 12px;font-weight:600}.ma-k{margin:0 0 10px;color:#b3a4ff;font-weight:600}
+.ma textarea{display:block;width:100%;box-sizing:border-box;background:#0f1420;border:1px solid #7a8496;color:#f1f4f9;font:inherit;font-size:19px;line-height:1.5;padding:16px;border-radius:0}.ma textarea::placeholder{color:#97a1b5}
+.ma-c{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.ma-c button,.ma-h button,.ma-o button{background:transparent;border:1px solid #7a8496;color:#f1f4f9;font:inherit;font-weight:600;padding:11px 18px;min-height:48px;cursor:pointer;border-radius:0}
+.ma button[aria-pressed=true]{background:#211c3d;border-color:#a897ff;box-shadow:inset 0 0 0 1px #a897ff}.ma button:hover{border-color:#a897ff}
+.ma .kb{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:18px;min-height:60px;padding:0 30px}.ma .kb+.ma-s{margin:16px 0 0;color:#ffb4b4}
+.ma-h{display:grid;gap:14px;margin-bottom:28px}.ma-h fieldset{margin:0;border:1px solid rgba(125,108,242,.4);background:#0f1420;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px}.ma-h legend{float:left;width:100%;padding:0;margin:0 0 4px;font-weight:600;font-size:19px}
+.ma-o{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ma-o button{min-height:60px;font-size:18px}
+.ma-f{margin:0 0 28px;border:1px solid #7d6cf2;background:#141b2b;padding:24px}.ma-f p{margin:0;color:#f1f4f9}
+.ma-b{display:grid;gap:16px;margin-bottom:34px}.ma-b div{display:flex;flex-wrap:wrap;justify-content:space-between}.ma-b i{display:block;width:100%;height:8px;background:#2c364a;margin-top:8px}.ma-b u{display:block;height:8px;background:linear-gradient(90deg,#8b5cf6,#38a9f5)}
+.ma blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:3px solid #7d6cf2;color:#f1f4f9;font-size:19px;overflow-wrap:anywhere}
+@media (max-width:640px){.ma-in{padding:28px 24px 110px}.ma .kb{width:100%}}
