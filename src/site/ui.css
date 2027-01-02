@@ -379,3 +379,6 @@ main>.eh>.ein.hero{padding:0 24px!important}
 .pth-l{margin:0 0 12px;color:#b3a4ff;font-weight:600;font-size:17px}.pth h3{margin:0 0 12px;font-family:Archivo,sans-serif;font-stretch:112%;font-size:25px;line-height:1.18;font-weight:600;text-wrap:balance}.pth p:not(.pth-l){margin:0 0 26px;color:#c3cad8}
 .pth a{margin-top:auto;width:100%!important;min-width:0!important;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;font-size:18px;box-sizing:border-box}
 @media (max-width:900px){.pth-g{grid-template-columns:1fr}}@media (max-width:640px){.pths-in{padding:64px 24px}.pth{padding:26px 22px}}
+
+/* Short headline: bigger on computers, and keep her photo below the stars */
+@media (min-width:1001px){main>.eh>.ein.hero{min-height:800px}.eh .htx{align-self:center;padding:48px 0}.eh .h3l{font-size:clamp(46px,5vw,72px);line-height:1.04}}
