@@ -370,3 +370,6 @@ main>.eh>.ein.hero{padding:0 24px!important}
 @media (max-width:640px){.duo-b a{width:100%}}
 .duo-n .klink{display:inline;padding:0;white-space:nowrap}
 @media (min-width:1100px){.duo-b{flex-wrap:nowrap}.duo-b a.kb,.duo-b a.duo2{min-width:0!important;flex:0 1 auto;padding:0 32px!important;white-space:nowrap}}
+.gp-in{max-width:1240px;margin:0 auto;padding:100px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:44px 80px;align-items:center}
+@media (max-width:640px){.gp-in{padding:72px 24px}}
+.sh .ln{display:block;text-wrap:balance}
